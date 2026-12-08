@@ -61,7 +61,12 @@ def projected(p):
     return cv2.projectPoints(features,p[:3],p[3:6],K(p[6]),None)[0][:,0,:]
 guess = np.r_[np.pi,0.,0.,-w/2,2.,18.,2700.]
 bounds = ([-5,-4,-4,-40,-20,3,900],[5,4,4,40,20,90,9000])
-fit = least_squares(lambda p:(projected(p)-observed).ravel(),guess,bounds=bounds,x_scale='jac',max_nfev=2000)
+def lens_residual(p, eye_height):
+    error = (projected(p)-observed).ravel()/9
+    rotation = cv2.Rodrigues(p[:3])[0]
+    eye = -rotation.T @ p[3:6]
+    return np.r_[error, (eye[1]-eye_height)/0.35]
+fit = least_squares(lens_residual,guess,args=(data['supposees']['hauteur_camera_p9'],),bounds=bounds,x_scale='jac',max_nfev=2000)
 p = fit.x
 rot = cv2.Rodrigues(p[:3])[0]
 hom = K(p[6]) @ np.column_stack((rot[:,:2],p[3:6]))
@@ -87,5 +92,28 @@ solution = dict(plan_x=xs.tolist(),metres_x=xm.tolist(),plan_y=ys,metres_y=ym,
     rms_final_px=float(np.sqrt(np.mean(np.sum((projected(p)-observed)**2,axis=1)))),
     ecarts_porte_m=(np.array(photo_door)-openings['porte'][:2]).tolist(),
     ecarts_travees_m=(np.interp(spans[:,1],xs,xm)-np.interp(spans[:,0],xs,xm)-spans[:,2]).tolist())
+# La superposition localise le poteau extérieur trop bas et trop à gauche.
+# Garder l'abscisse longitudinale issue du plan, estimer sa cote de sol
+# et sa position transversale en transférant la hauteur mesurée page 7.
+canopy=data['supposees']['auvent']
+relative_x=np.interp(canopy['rect'][2],xs,xm)-np.interp(est['halle'][2],xs,xm)
+post_width=canopy['poteau']
+relative_x-=post_width/2
+original_y=np.interp(canopy['rect'][3],ys,ym)+post_width/2
+post_obs=np.array(est['poteau_p9']['pixels_largeur_1008'])
+def post_error(v):
+    y,z=v
+    pts=np.array([[y,z+canopy['bas'],relative_x],[y,z,relative_x]])
+    return (cv2.projectPoints(pts,p[:3],p[3:6],K(p[6]),None)[0][:,0,:]/4-post_obs).ravel()
+post_fit=least_squares(post_error,[original_y,0])
+solution['auvent_ajuste']={'y_min':post_fit.x[0]-post_width/2,'niveau_sol':post_fit.x[1],
+    'ecarts_initiaux_px_1008':np.linalg.norm(post_error([original_y,0]).reshape(2,2),axis=1).tolist(),
+    'ecarts_finaux_px_1008':np.linalg.norm(post_fit.fun.reshape(2,2),axis=1).tolist()}
+# Sensibilité à la hauteur supposée de l'appareil, en conservant les mêmes repères.
+solution['sensibilite_camera']=[]
+for height in [1.2,2.0]:
+    test=least_squares(lens_residual,p,args=(height,),bounds=bounds,x_scale='jac')
+    rms=np.sqrt(np.mean(np.sum((projected(test.x)-observed)**2,axis=1)))
+    solution['sensibilite_camera'].append(dict(hauteur_supposee=height,focale_px=test.x[6],rms_px=rms))
 (folder/'ajustement.json').write_text(json.dumps(solution,indent=2,ensure_ascii=False)+'\n')
 print({k:v for k,v in solution.items() if k.startswith(('rms','ecart'))}, 'focale px',p[6])

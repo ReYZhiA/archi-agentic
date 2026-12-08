@@ -94,11 +94,22 @@ front=extrude('Pignon photographié',[(xf,y,z) for y,z in profile],(-t,0,0),ston
 for name,(l,r,b,top) in sol['baies_m'].items():
     cutter=box(name,xf-2*t,y0+l,b if b>0 else -.1,xf+t,y0+r,top,stone,hall)
     subtract(front,cutter)
-for name,count in [('fenetre_gauche',13),('fenetre_droite',5),('claire_voie',12)]:
+# Bardage du triangle supérieur et dalle de la halle.
+bardage=material('Bardage du pignon',(.19,.16,.14))
+detail=ass['details_pignon']
+base_bardage=sol['baies_m']['porte'][3]+detail['bardage_sur_linteau']
+offset=(base_bardage-eave)/(peak-eave)*w/2
+skin=extrude('Bardage haut du pignon',[(xf,y0+offset,base_bardage),(xf,y1-offset,base_bardage),(xf,yc,peak)],(detail['bardage_epaisseur'],0,0),bardage,hall)
+l,r,b,top=sol['baies_m']['claire_voie']
+subtract(skin,box('Réservation',xf-.1,y0+l,b,xf+.1,y0+r,top,bardage,hall))
+box('Dalle · épaisseur supposée',x0,y0,-detail['dalle_epaisseur'],xf,y1,0,stone,hall)
+rise=eave-meas['hauteurs_p9']['gauche']
+extrude('Profil du sol au pied du pignon',[(xf,y0,0),(xf,yc,0),(xf,y0,rise)],(detail['projection_sol'],0,0),stone,hall)
+for name,count in detail['montants'].items():
     l,r,b,top=sol['baies_m'][name]
     for i in range(1,count+1):
         y=y0+l+(r-l)*i/(count+1)
-        box('Montant '+name,xf-t*.8,y-.018,b,xf-t*.5,y+.018,top,wood,hall)
+        box('Montant '+name,xf-t*.8,y-detail['demi_largeur_montant'],b,xf-t*.5,y+detail['demi_largeur_montant'],top,wood,hall)
 extrude('Pignon arrière supposé',[(x0,y,z) for y,z in profile],(t,0,0),stone,hall)
 for y in [y0,y1-t]:
     box('Long pan',x0+t,y,0,xf-t,y+t,eave,stone,hall)
@@ -121,12 +132,15 @@ for idx,a in enumerate(ass['ailes']):
             subtract(part,box('Réservation',xa-1,over_y,-1,over_x,yb+1,h+1,provisional,others))
 a=ass['auvent']
 xa,ya,xb,yb=rect(a['rect'])
-panel('Auvent · p. 7',[(xa,ya,a['haut']),(xa,yb,a['haut']),(xb,yb,a['bas']),(xb,ya,a['bas'])],zinc,others)
+ya=sol['auvent_ajuste']['y_min']
+base=sol['auvent_ajuste']['niveau_sol']
+panel('Auvent · p. 7',[(xa,ya,base+a['haut']),(xa,yb,base+a['haut']),(xb,yb,base+a['bas']),(xb,ya,base+a['bas'])],zinc,others)
 tpost=a['poteau']
 for xx,zz in [(xa,a['haut']),(xb-tpost,a['bas'])]:
     for yy in (ya,yb-tpost):
-        box('Poteau auvent',xx,yy,0,xx+tpost,yy+tpost,zz,provisional,others)
-box('Muret auvent',xa+tpost,ya,0,xb-tpost,ya+tpost,a['muret'],provisional,others)
+        box('Poteau auvent',xx,yy,base,xx+tpost,yy+tpost,base+zz,provisional,others)
+box('Muret auvent',xa+tpost,ya,base,xb-tpost,ya+tpost,base+a['muret'],provisional,others)
+box('Soubassement interprété de l’auvent',xa,ya,0,xb,yb,base,provisional,others)
 ruin=ass['laboratoire_effondre']
 for i,(a,b) in enumerate(zip(ruin['mur_plan'],ruin['mur_plan'][1:])):
     xa,ya,xb,yb=rect([min(a[0],b[0]),min(a[1],b[1]),max(a[0],b[0]),max(a[1],b[1])])
