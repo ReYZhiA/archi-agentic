@@ -1,7 +1,7 @@
 """blender -b -P scripts/construire.py (depuis la racine du dépôt)."""
 import json
+from xml.etree import ElementTree as ET
 from pathlib import Path
-import math
 import bpy
 import bmesh
 import numpy as np
@@ -34,7 +34,7 @@ def collection(name):
     sc.collection.children.link(c)
     return c
 hall=collection('Halle et baies · relevé p. 1 et 9')
-others=collection('Ailes · implantation et élévations interprétées')
+others=collection('Ateliers · profils interprétés de la planche A2')
 trace=collection('Contours Archicad · page 1')
 def material(name,rgb):
     m=bpy.data.materials.new(name)
@@ -42,8 +42,9 @@ def material(name,rgb):
     return m
 stone=material('Maçonnerie',(.62,.54,.42))
 metal=material('Couverture',(.30,.16,.12))
-provisional=material('Volumes supposés',(.43,.50,.53))
-zinc=material('Couvertures supposées',(.24,.32,.36))
+provisional=material('Maçonneries des ateliers',(.43,.50,.53))
+zinc=material('Couvertures des ateliers',(.21,.26,.29))
+cladding=material('Bardage atelier',(.38,.32,.27))
 wood=material('Montants du pignon',(.19,.16,.13))
 def mesh(name,verts,faces,mat,group):
     m=bpy.data.meshes.new(name)
@@ -115,21 +116,47 @@ for y in [y0,y1-t]:
     box('Long pan',x0+t,y,0,xf-t,y+t,eave,stone,hall)
 for y in [y0,y1]:
     panel('Versant halle',[(x0,y,eave),(xf,y,eave),(xf,yc,peak),(x0,yc,peak)],metal,hall)
-for idx,a in enumerate(ass['ailes']):
-    xa,ya,xb,yb=rect(a['rect'])
-    z=a['egout']
-    h=a['faite']
-    ob=box(a['nom'],xa,ya,0,xb,yb,z,provisional,others)
-    if a['axe']=='y':
-        xm=(xa+xb)/2
-        g=extrude('Toit · '+a['nom'],[(xa,ya,z),(xb,ya,z),(xm,ya,h)],(0,yb-ya,0),zinc,others)
-    else:
-        ym=(ya+yb)/2
-        g=extrude('Toit · '+a['nom'],[(xa,ya,z),(xa,yb,z),(xa,ym,h)],(xb-xa,0,0),zinc,others)
-    if idx==1:
-        _,over_y,over_x,_=rect(ass['ailes'][0]['rect'])
-        for part in [ob,g]:
-            subtract(part,box('Réservation',xa-1,over_y,-1,over_x,yb+1,h+1,provisional,others))
+# Les X de l'A2 sont rapportés au nu du pignon photographié.
+planche=sol['laverie']
+for volume in planche['volumes']:
+    xa,xb=[xf+x for x in volume['x']]
+    ya,yb=volume['y']
+    profile=volume['profil']
+    verts=[]
+    faces=[]
+    for rel_x,base in volume['sol_xz']:
+        if volume['toit']=='pignon':
+            roof=list(reversed(profile))
+        else:
+            h=np.interp(rel_x,[q[0] for q in profile],[q[1] for q in profile])
+            roof=[(yb,h),(ya,h)]
+        section=[(ya,base),(yb,base),*roof]
+        n=len(section)
+        k=len(verts)
+        verts.extend((xf+rel_x,y,z) for y,z in section)
+        if k:
+            faces.extend((k-n+i,k-n+(i+1)%n,k+(i+1)%n,k+i) for i in range(n))
+    faces.extend((tuple(reversed(range(n))),tuple(range(len(verts)-n,len(verts)))))
+    ob=mesh(volume['nom'],verts,faces,provisional,others)
+    ob.data.materials.append(zinc)
+    ob.data.materials.append(cladding)
+    for face in ob.data.polygons:
+        if volume['toit']=='pignon' and face.normal.x>.99:
+            face.material_index=2
+        if face.normal.z>.1:
+            face.material_index=1
+    if xb>x0 and yb>y0:
+        # Arrêt au long pan de la halle à l'angle rentrant.
+        subtract(ob,box('Réservation halle',x0,y0,-1,xf+1,y1+1,peak+30,provisional,others))
+    for left,right,bottom,top_z in planche['baies_atelier'].get(volume['nom'],[]):
+        depth=planche['profondeur_baies']
+        subtract(ob,box('Baie de l’atelier',xb-depth,left,bottom,xb+depth,right,top_z,stone,others))
+b=planche['belvedere']
+x=xf+b['x']
+thickness=planche['epaisseur_mur']
+box('Belvédère · restitution de la paroi Est',x-thickness,b['y'][0],b['sol'],x,b['y'][1],b['mur'],provisional,others)
+for left,right in b['piliers']:
+    box('Belvédère · pilier',x,left,b['sol'],x+planche['saillie'],right,b['sommet'],provisional,others)
 a=ass['auvent']
 xa,ya,xb,yb=rect(a['rect'])
 ya=sol['auvent_ajuste']['y_min']
@@ -142,10 +169,12 @@ for xx,zz in [(xa,a['haut']),(xb-tpost,a['bas'])]:
 box('Muret auvent',xa+tpost,ya,base,xb-tpost,ya+tpost,base+a['muret'],provisional,others)
 box('Soubassement interprété de l’auvent',xa,ya,0,xb,yb,base,provisional,others)
 ruin=ass['laboratoire_effondre']
-for i,(a,b) in enumerate(zip(ruin['mur_plan'],ruin['mur_plan'][1:])):
-    xa,ya,xb,yb=rect([min(a[0],b[0]),min(a[1],b[1]),max(a[0],b[0]),max(a[1],b[1])])
-    t=ruin['epaisseur']
-    box('Vestige · hauteur conventionnelle',xa,ya,0,xb+(t if xa==xb else 0),yb+(t if ya==yb else 0),ruin['hauteur_temoin'],provisional,others)
+for line in planche['vestiges']:
+    for a,b in zip(line,line[1:]):
+        xa,xb=sorted((xf+a[0],xf+b[0]))
+        ya,yb=sorted((a[1],b[1]))
+        t=ruin['epaisseur']
+        box('Vestige · hauteur conventionnelle',xa,ya,0,xb+(t if xa==xb else 0),yb+(t if ya==yb else 0),ruin['hauteur_temoin'],provisional,others)
 # Polylignes éditables, sans épaisseur conventionnelle.
 for n,ring in enumerate(sol['anneaux_m']):
     curve=bpy.data.curves.new('Contour','CURVE')
@@ -156,6 +185,16 @@ for n,ring in enumerate(sol['anneaux_m']):
         pt.co=(x,y,.01,1)
     sp.use_cyclic_u=True
     trace.objects.link(bpy.data.objects.new(['Contour extérieur','Contour intérieur'][n],curve))
+trace.hide_viewport=True
+trace_a2=collection('Plan A2 · traits de murs et poteaux')
+curve=bpy.data.curves.new('Traits métriques A2','CURVE')
+curve.dimensions='3D'
+for line in ET.parse(folder/'plan-laverie.svg').iter('{http://www.w3.org/2000/svg}line'):
+    sp=curve.splines.new('POLY')
+    sp.points.add(1)
+    for j,point in enumerate(sp.points,1):
+        point.co=(xf+float(line.get(f'x{j}')),float(line.get(f'y{j}')),.01,1)
+trace_a2.objects.link(bpy.data.objects.new('Plan de la Laverie au 1/200',curve))
 def camera(name):
     c=bpy.data.cameras.new(name)
     ob=bpy.data.objects.new(name,c)
@@ -180,12 +219,18 @@ look(light,(55,-24,75),(0,0,0))
 iso=camera('Vue axonométrique')
 iso.data.type='ORTHO'
 iso.data.ortho_scale=86
-look(iso,(72,-73,63),(18,-4,2))
+look(iso,(72,-73,63),(18,-4,6))
 top=camera('Dessus')
 top.data.type='ORTHO'
 top.data.ortho_scale=83
 top.location=(18,-4,80)
 top.rotation_euler=(0,0,0)
+# Cadrage de la façade Est. Le comparateur rééchantillonne ensuite en
+# coordonnées PDF pour absorber le faible écart des échelles en Y et Z.
+east=camera('Élévation Est · contrôle A2')
+east.data.type='ORTHO'
+east.data.ortho_scale=38
+look(east,(xf+50,-3.8,10.5),(xf,-3.8,10.5))
 photo=camera('Photo 9 · ajustée')
 c=sol['camera']
 R=np.array(c['R'])
@@ -215,3 +260,5 @@ bpy.ops.export_scene.gltf(filepath=str(folder/'Bocard.glb'),export_cameras=False
 render(iso,'axonometrie.png',1200,800)
 render(top,'dessus.png',1200,800)
 render(photo,'perspective-p9.png',1008,756)
+
+render(east,'est.png',1140,720)

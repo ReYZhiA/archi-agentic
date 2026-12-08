@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from laverie import profils_metriques
+
 import cv2
 import fitz
 import numpy as np
@@ -66,8 +68,24 @@ def lens_residual(p, eye_height):
     rotation = cv2.Rodrigues(p[:3])[0]
     eye = -rotation.T @ p[3:6]
     return np.r_[error, (eye[1]-eye_height)/0.35]
-fit = least_squares(lens_residual,guess,args=(data['supposees']['hauteur_camera_p9'],),bounds=bounds,x_scale='jac',max_nfev=2000)
+planche = profils_metriques(root, meas)
+def sommet_volume(v):
+    u,z=v['profil'][1]
+    return np.array([[u,z,v['x'][1]]])
+haut,bas=map(sommet_volume,planche['volumes'][-2:])
+def sommet_proj(pts,p):
+    return cv2.projectPoints(pts,p[:3],p[3:6],K(p[6]),None)[0].ravel()/4
+def residual_3d(p,eye_height):
+    # Le point arrière a une profondeur issue du plan et un niveau lu à l'échelle.
+    # Poids plus faible que pour les points de la façade au premier plan.
+    cible=planche['observations']['sommet_atelier_haut']
+    return np.r_[lens_residual(p,eye_height),(sommet_proj(haut,p)-cible)/3]
+fit = least_squares(residual_3d,guess,args=(data['supposees']['hauteur_camera_p9'],),
+                    bounds=bounds,x_scale='jac',max_nfev=2000)
 p = fit.x
+for key,pts in [('sommet_atelier_haut',haut),('sommet_atelier_bas',bas)]:
+    planche[key+'_projete']=sommet_proj(pts,p).tolist()
+    planche[key+'_ecart_px']=float(np.linalg.norm(sommet_proj(pts,p)-planche['observations'][key]))
 rot = cv2.Rodrigues(p[:3])[0]
 hom = K(p[6]) @ np.column_stack((rot[:,:2],p[3:6]))
 def on_face(uv):
@@ -84,7 +102,7 @@ photo_door = openings['porte'][:2]
 right=w-meas['porte_retrait_depuis_droite']
 openings['porte'][:2]=[right-meas['porte_largeur_plan'],right]
 openings['porte'][2]=0
-solution = dict(plan_x=xs.tolist(),metres_x=xm.tolist(),plan_y=ys,metres_y=ym,
+solution = dict(laverie=planche,plan_x=xs.tolist(),metres_x=xm.tolist(),plan_y=ys,metres_y=ym,
     anneaux_m=[plan(r).round(5).tolist() for r in rings],baies_m=openings,
     camera=dict(f=p[6],R=rot.tolist(),t=p[3:6].tolist(),resolution=[4032,3024]),
     ecart_controles_px=np.linalg.norm(projected(p)-observed,axis=1).tolist(),
@@ -112,7 +130,7 @@ solution['auvent_ajuste']={'y_min':post_fit.x[0]-post_width/2,'niveau_sol':post_
 # Sensibilité à la hauteur supposée de l'appareil, en conservant les mêmes repères.
 solution['sensibilite_camera']=[]
 for height in [1.2,2.0]:
-    test=least_squares(lens_residual,p,args=(height,),bounds=bounds,x_scale='jac')
+    test=least_squares(residual_3d,p,args=(height,),bounds=bounds,x_scale='jac')
     rms=np.sqrt(np.mean(np.sum((projected(test.x)-observed)**2,axis=1)))
     solution['sensibilite_camera'].append(dict(hauteur_supposee=height,focale_px=test.x[6],rms_px=rms))
 (folder/'ajustement.json').write_text(json.dumps(solution,indent=2,ensure_ascii=False)+'\n')

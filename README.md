@@ -6,6 +6,8 @@
 
 [Copie originale du PDF dans le dépôt](sources/Bocard.pdf) · 10 pages. La première contient le plan annoté du bâtiment 6 au 1/300. Les neuf suivantes contiennent les photographies annotées.
 
+[Planche A2 de la Laverie](<sources/A2 Laverie.pdf>) · Plan d’ensemble au 1/200, profil longitudinal et façade Est au 1/100. Les [paramètres tirés de la planche](modele/laverie.json) documentent la révision des toitures et des niveaux.
+
 ## Maquette métrique
 
 [Scène Blender modifiable](modele/Bocard.blend) · [Export GLB](modele/Bocard.glb) · [Paramètres JSON](modele/releve.json)

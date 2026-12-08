@@ -1,0 +1,329 @@
+{
+  "source": "sources/A2 Laverie.pdf",
+  "repere": "Pointages sur la page orientée verticalement, ramenée à 1300 pixels de large. Les indices u et v croissent vers la droite et vers le bas.",
+  "largeur_reference_px": 1300,
+  "echelles_imprimees": {
+    "plan": 200,
+    "facade_est": 100
+  },
+  "reperes_graphiques": {
+    "plan_halle": [
+      890,
+      146,
+      1190,
+      341
+    ],
+    "facade_halle": {
+      "pieds_murs_u": [
+        720,
+        1124
+      ],
+      "sol_seuil_v": 1762,
+      "faite_v": 1540
+    },
+    "profil": {
+      "sol_aval_v": 1063,
+      "raccords_profil_facade_v": [
+        [
+          924,
+          1449
+        ],
+        [
+          976,
+          1551
+        ]
+      ]
+    },
+    "ouvertures_atelier": [
+      [
+        419,
+        1516,
+        472,
+        1582
+      ],
+      [
+        494,
+        1516,
+        546,
+        1549
+      ],
+      [
+        571,
+        1516,
+        624,
+        1549
+      ],
+      [
+        645,
+        1516,
+        697,
+        1582
+      ]
+    ],
+    "mur_belvedere": {
+      "x_plan": 725,
+      "facade_u": [
+        75,
+        302
+      ],
+      "pied_v": 1695,
+      "mur_v": 1491,
+      "piliers_v": 1447,
+      "piliers_u": [
+        [
+          75,
+          94
+        ],
+        [
+          180,
+          198
+        ],
+        [
+          285,
+          302
+        ]
+      ]
+    },
+    "vestiges_plan": [
+      [
+        [
+          681,
+          325
+        ],
+        [
+          681,
+          274
+        ]
+      ],
+      [
+        [
+          681,
+          249
+        ],
+        [
+          681,
+          166
+        ],
+        [
+          774,
+          166
+        ]
+      ]
+    ],
+    "ailes": [
+      {
+        "nom": "Corps haut amont",
+        "x_plan": [
+          176,
+          427
+        ],
+        "toit": "pignon",
+        "rives_est": [
+          569,
+          1179,
+          719,
+          1179
+        ],
+        "sommet_est": [
+          644,
+          1128
+        ]
+      },
+      {
+        "nom": "Appentis supérieur",
+        "x_plan": [
+          427,
+          511
+        ],
+        "toit": "appentis",
+        "largeur_est_u": [
+          420,
+          719
+        ],
+        "toiture_est_v": [
+          1196,
+          1235
+        ]
+      },
+      {
+        "nom": "Atelier amont",
+        "x_plan": [
+          511,
+          592
+        ],
+        "toit": "appentis",
+        "largeur_est_u": [
+          302,
+          719
+        ],
+        "toiture_est_v": [
+          1235,
+          1331
+        ]
+      },
+      {
+        "nom": "Atelier médian",
+        "x_plan": [
+          592,
+          720
+        ],
+        "toit": "appentis",
+        "largeur_est_u": [
+          302,
+          801
+        ],
+        "toiture_est_v": [
+          1362,
+          1447
+        ]
+      },
+      {
+        "nom": "Grand pignon intermédiaire",
+        "x_plan": [
+          720,
+          904
+        ],
+        "toit": "pignon",
+        "rives_est": [
+          302,
+          1553,
+          801,
+          1550
+        ],
+        "sommet_est": [
+          558,
+          1449
+        ]
+      },
+      {
+        "nom": "Pignon bas intermédiaire",
+        "x_plan": [
+          904,
+          1030
+        ],
+        "toit": "pignon",
+        "rives_est": [
+          302,
+          1654,
+          720,
+          1616
+        ],
+        "sommet_est": [
+          558,
+          1551
+        ]
+      }
+    ],
+    "sol_profil_xv": [
+      [
+        176,
+        812
+      ],
+      [
+        182,
+        802
+      ],
+      [
+        248,
+        802
+      ],
+      [
+        249,
+        813
+      ],
+      [
+        276,
+        813
+      ],
+      [
+        277,
+        844
+      ],
+      [
+        361,
+        844
+      ],
+      [
+        363,
+        840
+      ],
+      [
+        375,
+        840
+      ],
+      [
+        503,
+        956
+      ],
+      [
+        591,
+        956
+      ],
+      [
+        593,
+        992
+      ],
+      [
+        598,
+        983
+      ],
+      [
+        719,
+        983
+      ],
+      [
+        721,
+        1047
+      ],
+      [
+        903,
+        1047
+      ],
+      [
+        905,
+        1063
+      ],
+      [
+        1098,
+        1063
+      ]
+    ],
+    "baies_atelier_amont": [
+      [
+        322,
+        1335,
+        718,
+        1358
+      ]
+    ],
+    "baies_atelier_median": [
+      [
+        344,
+        1454,
+        426,
+        1490
+      ]
+    ]
+  },
+  "interpretation": {
+    "profil": "Vue médiane sans titre ni échelle propre. Alignement horizontal avec le plan. Rapport vertical 2 entre profil et façade supposé, décalage ajusté aux deux correspondances de toiture.",
+    "ailes": "Chaque rupture en X est associée à un toit visible en projection Est. Les trois appentis sont interpolés par un plan entre rives. Le pied apparent lu sur le profil longitudinal est prolongé transversalement sous chaque atelier. Les versants cachés et les limites entre travées demeurent interprétés.",
+    "pignon_bas": "Rive droite masquée par la halle. Arrêt du pan à l'aplomb du long pan de la halle et prolongement de la pente visible.",
+    "belvedere": "Mur à piliers de la façade Est associé à la saillie du belvédère d'après sa position transversale. Profondeurs de mur et de piliers conventionnelles.",
+    "epaisseur_mur_belvedere_m": 0.35,
+    "saillie_piliers_m": 0.12,
+    "profondeur_baies_atelier_m": 0.2,
+    "auvent": "Arbitrage en faveur de la silhouette ouverte des photos 7 et 9. Le petit pignon dessiné devant les ateliers reste à localiser en profondeur.",
+    "pignon_pose_p9": "Le sommet haut de l'atelier est associé au second sommet visible derrière l'auvent. Le sommet du pignon bas sert de contrôle indépendant."
+  },
+  "reperes_photo9_largeur1008": {
+    "sommet_atelier_haut": [
+      338,
+      335
+    ],
+    "sommet_atelier_bas": [
+      277,
+      349
+    ]
+  }
+}

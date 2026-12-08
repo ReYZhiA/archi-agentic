@@ -57,3 +57,44 @@ for i in [2,3,4,5,6,7,8,10]:
     summary.append(dict(page=i,appariements=len(pairs),coherents=inliers,part_pignon=coverage))
 (root/'modele/recouvrement.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(summary)
+
+# Superposition dans les coordonnées de la feuille A2, échelle distincte
+# pour chaque vue. La verticale de la façade vient du titre au 1/100.
+solution=json.loads((root/'modele/ajustement.json').read_text())
+a2=json.loads((root/'modele/laverie.json').read_text())
+points=a2['reperes_graphiques']
+with fitz.open(root/a2['source']) as pdf:
+    page=pdf[0]
+    ratio=a2['largeur_reference_px']/page.rect.width
+    pix=page.get_pixmap(matrix=fitz.Matrix(ratio,ratio),alpha=False)
+    sheet=cv2.cvtColor(np.frombuffer(pix.samples,np.uint8).reshape(pix.height,pix.width,3),cv2.COLOR_RGB2BGR)
+
+def compare_sheet(name,render_name,crop,projection):
+    l,t,r,b=crop
+    u,v=np.meshgrid(np.arange(l,r,dtype=float),np.arange(t,b,dtype=float))
+    render=cv2.imread(str(out/render_name),cv2.IMREAD_UNCHANGED)
+    h,w=render.shape[:2]
+    xp,yp=projection(u,v,w,h)
+    sample=cv2.remap(render,xp.astype('float32'),yp.astype('float32'),cv2.INTER_LINEAR)
+    gray=cv2.medianBlur(cv2.cvtColor(sample[:,:,:3],cv2.COLOR_BGR2GRAY),3)
+    outlines=cv2.Canny(sample[:,:,3],80,120)|cv2.Canny(gray,40,85)
+    # Renforcement du dessin imprimé très clair avant ajout du contour vert.
+    background=np.clip(255.-(255.-sheet[t:b,l:r])*2.4,0,255).astype('uint8')
+    background[outlines>0]=(74,119,0)
+    cv2.imwrite(str(out/name),background)
+
+left,right=points['facade_halle']['pieds_murs_u']
+elevation_m=solution['laverie']['echelle_z']
+def project_east(u,v,w,h):
+    y=(u-left)*s['mesurees']['largeur_pignon']/(right-left)
+    z=(points['facade_halle']['sol_seuil_v']-v)*elevation_m
+    return w/2+(y+3.8)*w/38, h/2-(z-10.5)*w/38
+compare_sheet('controle-est-a2.png','est.png',(45,1110,1140,1776),project_east)
+
+x0,v0,xe,ve=points['plan_halle']
+xf=np.interp(s['estimees']['halle'][2],solution['plan_x'],solution['metres_x'])
+def project_plan(u,v,w,h):
+    x=xf+(u-xe)*s['mesurees']['longueur_halle']/(xe-x0)
+    y=(ve-v)*s['mesurees']['largeur_pignon']/(ve-v0)
+    return w/2+(x-18)*w/83,h/2-(y+4)*w/83
+compare_sheet('controle-plan-a2.png','dessus.png',(85,132,1203,675),project_plan)

@@ -149,75 +149,13 @@
     }
   },
   "supposees": {
-    "implantation": "La petite façade droite du rectangle 19,7 x 13 correspond à la page 9. L'emplacement des autres élévations est provisoire.",
+    "implantation": "Le pignon coté est associé à la façade Est de la halle. Les volumes arrière suivent les trois vues de la planche A2, selon les correspondances décrites dans laverie.json.",
     "pignon": "Égouts au même niveau, faîtage centré, sol droit et seuil central au même niveau. Aucun modèle de distorsion.",
-    "terrain": "Z=0 au seuil du pignon. Les autres volumes utilisent ce zéro provisoire.",
+    "terrain": "Z=0 au seuil central du pignon. Pieds des ateliers interprétés à partir du profil A2. Le terrain entre bâtiments reste inconnu.",
     "hauteur_camera_p9": 1.6,
     "epaisseur_murs": 0.18,
     "epaisseur_toit": 0.1,
     "m_par_pixel_y_hors_halle": 0.063,
-    "ailes": [
-      {
-        "nom": "Volume gauche à deux niveaux",
-        "rect": [
-          166,
-          540,
-          435,
-          645
-        ],
-        "egout": 4.3,
-        "faite": 5.7,
-        "axe": "x"
-      },
-      {
-        "nom": "Corps en retrait",
-        "rect": [
-          383,
-          540,
-          563,
-          775
-        ],
-        "egout": 4.2,
-        "faite": 6.2,
-        "axe": "y"
-      },
-      {
-        "nom": "Corps haut",
-        "rect": [
-          563,
-          520,
-          706,
-          775
-        ],
-        "egout": 8.0,
-        "faite": 10.2,
-        "axe": "y"
-      },
-      {
-        "nom": "Atelier central",
-        "rect": [
-          706,
-          520,
-          843,
-          775
-        ],
-        "egout": 4.47,
-        "faite": 6.2,
-        "axe": "y"
-      },
-      {
-        "nom": "Atelier latéral",
-        "rect": [
-          843,
-          520,
-          1033,
-          775
-        ],
-        "egout": 2.4,
-        "faite": 4.8,
-        "axe": "y"
-      }
-    ],
     "auvent": {
       "rect": [
         1033,
@@ -231,20 +169,6 @@
       "poteau": 0.3
     },
     "laboratoire_effondre": {
-      "mur_plan": [
-        [
-          656,
-          520
-        ],
-        [
-          656,
-          357
-        ],
-        [
-          755,
-          357
-        ]
-      ],
       "hauteur_temoin": 1.0,
       "epaisseur": 0.35
     },
