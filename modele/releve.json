@@ -1,0 +1,46 @@
+{
+  "source": "sources/Bocard.pdf",
+  "unites": "m",
+  "repere_plan": "Abscisses vers la droite, ordonnées image vers le bas sur la page 1 ramenée à 1450 px de large. Dans Blender, X vers la droite et Y vers le haut du plan. Nord géographique inconnu.",
+  "mesurees": {
+    "note": "Cotes transcrites des annotations. Précision et méthode du relevé inconnues.",
+    "largeur_pignon": 13.0, "longueur_halle": 19.7,
+    "porte_largeur_plan": 2.67, "porte_retrait_depuis_droite": 3.9,
+    "hauteurs_p9": {"gauche": 2.04, "milieu": 6.85, "droite": 2.61},
+    "travees_x": [[383,563,11.6],[563,706,9],[706,843,11.3],[843,1033,9.14],[892,1200,19.7]],
+    "mur_haut_p5": 9.92, "ouverture_p7": 1.5, "egout_p7": 3.5,
+    "egout_au_dessus_plateforme_p10": 4.04, "plateforme_p10": 0.43
+  },
+  "estimees": {
+    "note": "Limites de volumes interprétées sur le plan. Calage du pignon moyennant une façade plane.",
+    "halle": [892,360,1200,520],
+    "controles_p9": {
+      "repere": "Pixels dans le détail de la page 9 : image de page de largeur 2600 px, découpe x=575..2000, y=720..1460, redimensionnée à 1155 x 600.",
+      "egout_gauche": [59,319], "sol_gauche": [45,480], "sommet": [582,29],
+      "sol_centre": [565,544], "egout_droit": [1083,362], "sol_droit": [1097,566]
+    },
+    "baies_p9": {
+      "note": "Coins haut gauche puis bas droit repérés dans le même détail. Porte utilisée comme contrôle indépendant du calage.",
+      "porte": [[582,326],[781,549]], "fenetre_gauche": [[147,339],[506,429]],
+      "fenetre_droite": [[875,374],[1039,458]], "claire_voie": [[382,178],[755,290]],
+      "passage": [[807,412],[858,553]]
+    }
+  },
+  "supposees": {
+    "implantation": "La petite façade droite du rectangle 19,7 x 13 correspond à la page 9. L'emplacement des autres élévations est provisoire.",
+    "pignon": "Égouts au même niveau, faîtage centré, sol droit et seuil central au même niveau. Aucun modèle de distorsion.",
+    "terrain": "Z=0 au seuil du pignon. Les autres volumes utilisent ce zéro provisoire.",
+    "epaisseur_murs": 0.18, "epaisseur_toit": 0.10,
+    "m_par_pixel_y_hors_halle": 0.063,
+    "ailes": [
+      {"nom":"Volume gauche à deux niveaux","rect":[166,540,435,645],"egout":4.3,"faite":5.7,"axe":"x"},
+      {"nom":"Corps en retrait","rect":[383,540,563,775],"egout":4.2,"faite":6.2,"axe":"y"},
+      {"nom":"Corps haut","rect":[563,520,706,775],"egout":8.0,"faite":10.2,"axe":"y"},
+      {"nom":"Atelier central","rect":[706,520,843,775],"egout":4.47,"faite":6.2,"axe":"y"},
+      {"nom":"Atelier latéral","rect":[843,520,1033,775],"egout":2.4,"faite":4.8,"axe":"y"}
+    ],
+    "auvent": {"rect":[1033,520,1110,720],"haut":4.1,"bas":3.5,"muret":2.0,"poteau":0.30},
+    "laboratoire_effondre": {"mur_plan":[[656,520],[656,357],[755,357]],"hauteur_temoin":1.0,"epaisseur":0.35},
+    "note_ruine":"Le trait de 1 m sert à localiser un vestige. Hauteur résiduelle inconnue. La cote 9,92 de la page 5 est locale et son implantation reste à vérifier."
+  }
+}
