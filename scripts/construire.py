@@ -1,0 +1,203 @@
+"""blender -b -P scripts/construire.py (depuis la racine du dépôt)."""
+import json
+from pathlib import Path
+import math
+import bpy
+import bmesh
+import numpy as np
+from mathutils import Matrix, Vector
+
+root=Path(__file__).resolve().parents[1]
+folder=root/'modele'
+spec=json.loads((folder/'releve.json').read_text())
+sol=json.loads((folder/'ajustement.json').read_text())
+ass=spec['supposees']
+meas=spec['mesurees']
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc=bpy.context.scene
+sc.unit_settings.system='METRIC'
+sc.render.engine='CYCLES'
+sc.cycles.samples=16
+sc.cycles.use_denoising=False
+sc.render.threads_mode='FIXED'
+sc.render.threads=3
+sc.render.film_transparent=True
+sc.world=bpy.data.worlds.new('Ciel diffus')
+sc.world.use_nodes=True
+sc.world.node_tree.nodes['Background'].inputs[0].default_value=(0.8,0.84,0.9,1)
+sc.world.node_tree.nodes['Background'].inputs[1].default_value=0.6
+sc.view_settings.view_transform='Standard'
+sc.render.image_settings.color_mode='RGBA'
+bpy.context.preferences.filepaths.save_version=0
+def collection(name):
+    c=bpy.data.collections.new(name)
+    sc.collection.children.link(c)
+    return c
+hall=collection('Halle et baies · relevé p. 1 et 9')
+others=collection('Ailes · implantation et élévations interprétées')
+trace=collection('Contours Archicad · page 1')
+def material(name,rgb):
+    m=bpy.data.materials.new(name)
+    m.diffuse_color=(*rgb,1)
+    return m
+stone=material('Maçonnerie',(.62,.54,.42))
+metal=material('Couverture',(.30,.16,.12))
+provisional=material('Volumes supposés',(.43,.50,.53))
+zinc=material('Couvertures supposées',(.24,.32,.36))
+wood=material('Montants du pignon',(.19,.16,.13))
+def mesh(name,verts,faces,mat,group):
+    m=bpy.data.meshes.new(name)
+    m.from_pydata(verts,[],faces)
+    m.update()
+    bm=bmesh.new()
+    bm.from_mesh(m)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    bm.to_mesh(m)
+    bm.free()
+    ob=bpy.data.objects.new(name,m)
+    group.objects.link(ob)
+    ob.data.materials.append(mat)
+    return ob
+def extrude(name,base,shift,mat,group):
+    n=len(base)
+    verts=list(base)+[tuple(np.add(v,shift)) for v in base]
+    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,n*2))]
+    faces.extend((i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n))
+    return mesh(name,verts,faces,mat,group)
+def box(name,x0,y0,z0,x1,y1,z1,mat,group):
+    return extrude(name,[(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0)],(0,0,z1-z0),mat,group)
+def rect(a):
+    x0,v0,x1,v1=a
+    x=np.interp([x0,x1],sol['plan_x'],sol['metres_x'])
+    y=np.interp([v1,v0],sol['plan_y'],sol['metres_y'])
+    return x[0],y[0],x[1],y[1]
+def subtract(ob,cutter):
+    bpy.context.view_layer.objects.active=ob
+    mod=ob.modifiers.new('Découpe','BOOLEAN')
+    mod.operation='DIFFERENCE'
+    mod.solver='EXACT'
+    mod.object=cutter
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    bpy.data.objects.remove(cutter,do_unlink=True)
+def panel(name,points,mat,group):
+    return extrude(name,points,(0,0,-ass['epaisseur_toit']),mat,group)
+
+x0,y0,xf,y1=rect(spec['estimees']['halle'])
+w=y1-y0
+eave=meas['hauteurs_p9']['droite']
+peak=meas['hauteurs_p9']['milieu']
+yc=(y0+y1)/2
+t=ass['epaisseur_murs']
+# Les cinq baies traversent la façade. Les deux pentes portent sur les murs latéraux.
+profile=[(y0,0),(y1,0),(y1,eave),(yc,peak),(y0,eave)]
+front=extrude('Pignon photographié',[(xf,y,z) for y,z in profile],(-t,0,0),stone,hall)
+for name,(l,r,b,top) in sol['baies_m'].items():
+    cutter=box(name,xf-2*t,y0+l,b if b>0 else -.1,xf+t,y0+r,top,stone,hall)
+    subtract(front,cutter)
+for name,count in [('fenetre_gauche',13),('fenetre_droite',5),('claire_voie',12)]:
+    l,r,b,top=sol['baies_m'][name]
+    for i in range(1,count+1):
+        y=y0+l+(r-l)*i/(count+1)
+        box('Montant '+name,xf-t*.8,y-.018,b,xf-t*.5,y+.018,top,wood,hall)
+extrude('Pignon arrière supposé',[(x0,y,z) for y,z in profile],(t,0,0),stone,hall)
+for y in [y0,y1-t]:
+    box('Long pan',x0+t,y,0,xf-t,y+t,eave,stone,hall)
+for y in [y0,y1]:
+    panel('Versant halle',[(x0,y,eave),(xf,y,eave),(xf,yc,peak),(x0,yc,peak)],metal,hall)
+for idx,a in enumerate(ass['ailes']):
+    xa,ya,xb,yb=rect(a['rect'])
+    z=a['egout']
+    h=a['faite']
+    ob=box(a['nom'],xa,ya,0,xb,yb,z,provisional,others)
+    if a['axe']=='y':
+        xm=(xa+xb)/2
+        g=extrude('Toit · '+a['nom'],[(xa,ya,z),(xb,ya,z),(xm,ya,h)],(0,yb-ya,0),zinc,others)
+    else:
+        ym=(ya+yb)/2
+        g=extrude('Toit · '+a['nom'],[(xa,ya,z),(xa,yb,z),(xa,ym,h)],(xb-xa,0,0),zinc,others)
+    if idx==1:
+        _,over_y,over_x,_=rect(ass['ailes'][0]['rect'])
+        for part in [ob,g]:
+            subtract(part,box('Réservation',xa-1,over_y,-1,over_x,yb+1,h+1,provisional,others))
+a=ass['auvent']
+xa,ya,xb,yb=rect(a['rect'])
+panel('Auvent · p. 7',[(xa,ya,a['haut']),(xa,yb,a['haut']),(xb,yb,a['bas']),(xb,ya,a['bas'])],zinc,others)
+tpost=a['poteau']
+for xx,zz in [(xa,a['haut']),(xb-tpost,a['bas'])]:
+    for yy in (ya,yb-tpost):
+        box('Poteau auvent',xx,yy,0,xx+tpost,yy+tpost,zz,provisional,others)
+box('Muret auvent',xa+tpost,ya,0,xb-tpost,ya+tpost,a['muret'],provisional,others)
+ruin=ass['laboratoire_effondre']
+for i,(a,b) in enumerate(zip(ruin['mur_plan'],ruin['mur_plan'][1:])):
+    xa,ya,xb,yb=rect([min(a[0],b[0]),min(a[1],b[1]),max(a[0],b[0]),max(a[1],b[1])])
+    t=ruin['epaisseur']
+    box('Vestige · hauteur conventionnelle',xa,ya,0,xb+(t if xa==xb else 0),yb+(t if ya==yb else 0),ruin['hauteur_temoin'],provisional,others)
+# Polylignes éditables, sans épaisseur conventionnelle.
+for n,ring in enumerate(sol['anneaux_m']):
+    curve=bpy.data.curves.new('Contour','CURVE')
+    curve.dimensions='3D'
+    sp=curve.splines.new('POLY')
+    sp.points.add(len(ring)-2)
+    for pt,(x,y) in zip(sp.points,ring[:-1]):
+        pt.co=(x,y,.01,1)
+    sp.use_cyclic_u=True
+    trace.objects.link(bpy.data.objects.new(['Contour extérieur','Contour intérieur'][n],curve))
+def camera(name):
+    c=bpy.data.cameras.new(name)
+    ob=bpy.data.objects.new(name,c)
+    sc.collection.objects.link(ob)
+    return ob
+def look(ob,pos,target):
+    ob.location=pos
+    ob.rotation_euler=(Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
+def render(cam,name,width,height):
+    sc.camera=cam
+    sc.render.resolution_x=width
+    sc.render.resolution_y=height
+    sc.render.resolution_percentage=100
+    sc.render.filepath=str(root/'rendus'/name)
+    bpy.ops.render.render(write_still=True)
+sun=bpy.data.lights.new('Soleil','SUN')
+sun.energy=2.3
+sun.angle=.25
+light=bpy.data.objects.new('Soleil',sun)
+sc.collection.objects.link(light)
+look(light,(55,-24,75),(0,0,0))
+iso=camera('Vue axonométrique')
+iso.data.type='ORTHO'
+iso.data.ortho_scale=86
+look(iso,(72,-73,63),(18,-4,2))
+top=camera('Dessus')
+top.data.type='ORTHO'
+top.data.ortho_scale=83
+top.location=(18,-4,80)
+top.rotation_euler=(0,0,0)
+photo=camera('Photo 9 · ajustée')
+c=sol['camera']
+R=np.array(c['R'])
+T=np.array(c['t'])
+basis=np.array([[0,0,1],[1,0,0],[0,1,0]])
+mat=np.eye(4)
+mat[:3,:3]=basis@R.T@np.diag([1,-1,-1])
+mat[:3,3]=np.array([xf,y0,0])-basis@R.T@T
+photo.matrix_world=Matrix(mat.tolist())
+photo.data.sensor_fit='HORIZONTAL'
+photo.data.lens=c['f']*36/4032
+# Vérification topologique par solide, puis export glTF et fichier natif.
+bad=[]
+for ob in [*hall.objects,*others.objects]:
+    bm=bmesh.new()
+    bm.from_mesh(ob.data)
+    if any(not edge.is_manifold for edge in bm.edges) or bm.calc_volume(signed=True)<=1e-8:
+        bad.append(ob.name)
+    bm.free()
+if bad:
+    raise ValueError(f'Solides ouverts ou inversés : {bad}')
+sc.camera=iso
+sc.render.resolution_x=1200
+sc.render.resolution_y=800
+bpy.ops.wm.save_as_mainfile(filepath=str(folder/'Bocard.blend'))
+bpy.ops.export_scene.gltf(filepath=str(folder/'Bocard.glb'),export_cameras=False,export_lights=False)
+render(iso,'axonometrie.png',1200,800)
+render(top,'dessus.png',1200,800)
+render(photo,'perspective-p9.png',1008,756)
