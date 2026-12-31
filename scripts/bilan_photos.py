@@ -80,19 +80,19 @@ c.showPage()
 head(2,'Ce que montrent les huit photos','Les numéros de vues renvoient au plan de prises de vue')
 from reportlab.lib.utils import ImageReader
 items=[
-('6949C',1,'Vue 1 • Halle  /  A','Même cadrage que la page 9. Le parvis remonte','vers l’auvent. On voit la porte et les deux angles.','Relever les deux angles par rapport au seuil A','et le dénivelé jusqu’à la dalle de l’auvent.'),
-('6949C',2,'Vue 1 • Auvent  /  B','La vue de face distingue la dalle, les murets','et la bordure oblique du premier plan.','Mesurer le dessus de dalle et le sol à ses deux','coins. Localiser le ressaut de 25 cm de la p. 6.'),
-('4ACF6',1,'Entre 2 et 3 • Plateforme  /  C D E','Même cadrage que la page 10. Les hauteurs','connues sont de 70, 55 et 43 cm de C vers E.','Relier le haut du bord à A, situer les ressauts','et relever le sol à 2 et 5 m vers la cour.'),
-('C62B4',1,'Vue 5 • Accès haut  /  H','Même cadrage que la page 26. On voit le bois,','la trémie et le garde-corps. Le bas reste masqué.','Mesurer le dénivelé entre le bois et le seuil bas,','ainsi que la largeur du passage côté terre.'),
-('FC412',1,'Depuis H • Vers l’amont','Le chemin longe le platelage. Le contact semble','presque de niveau sur une partie du bord.','Vérifier aux deux bouts la différence terre–bois','et relever la première rupture du talus.'),
-('4BBAA',1,'Entre 6 et 7 • Corps haut  /  I J','Les volumes en gradins sont lisibles. Les ronces','masquent le pied du mur en pierre.','Photographier de côté le pied des murs. Relever','le seuil I, le sol en J et les changements de pente.'),
-('F8D74',1,'Vers la vue 8 • Vestiges  /  K','Le mur de pierre se distingue à droite. Son pied','et le raccord aux ateliers restent masqués.','Identifier le mur sur le plan. Relever la terre de','chaque côté et la distance à la façade.'),
-('BAF1B',1,'Vue éloignée 7–8 • Halle  /  L','On distingue la bande de sol sous les baies, la','trémie jaune et la pente au premier plan.','Relier L à A et mesurer le pied des trois baies,','puis le début du talus vers la trémie jaune.')]
-base=Path('/tmp/codex-remote-attachments/01a2cbb7-2753-7321-b014-87681a3034b5')
-for i,(prefix,num,title,a,b,d,e) in enumerate(items):
+('01-halle-pignon-aval.jpg','Vue 1 • Halle  /  A','Même cadrage que la page 9. Le parvis remonte','vers l’auvent. On voit la porte et les deux angles.','Relever les deux angles par rapport au seuil A','et le dénivelé jusqu’à la dalle de l’auvent.'),
+('02-auvent-entree.jpg','Vue 1 • Auvent  /  B','La vue de face distingue la dalle, les murets','et la bordure oblique du premier plan.','Mesurer le dessus de dalle et le sol à ses deux','coins. Localiser le ressaut de 25 cm de la p. 6.'),
+('06-plateforme-sud.jpg','Entre 2 et 3 • Plateforme  /  C D E','Même cadrage que la page 10. Les hauteurs','connues sont de 70, 55 et 43 cm de C vers E.','Relier le haut du bord à A, situer les ressauts','et relever le sol à 2 et 5 m vers la cour.'),
+('11-bois-acces.jpg','Vue 5 • Accès haut  /  H','Même cadrage que la page 26. On voit le bois,','la trémie et le garde-corps. Le bas reste masqué.','Mesurer le dénivelé entre le bois et le seuil bas,','ainsi que la largeur du passage côté terre.'),
+('12-bois-vers-amont.jpg','Depuis H • Vers l’amont','Le chemin longe le platelage. Le contact semble','presque de niveau sur une partie du bord.','Vérifier aux deux bouts la différence terre–bois','et relever la première rupture du talus.'),
+('18-corps-haut-gradins.jpg','Entre 6 et 7 • Corps haut  /  I J','Les volumes en gradins sont lisibles. Les ronces','masquent le pied du mur en pierre.','Photographier de côté le pied des murs. Relever','le seuil I, le sol en J et les changements de pente.'),
+('19-vestiges-nord.jpg','Vers la vue 8 • Vestiges  /  K','Le mur de pierre se distingue à droite. Son pied','et le raccord aux ateliers restent masqués.','Identifier le mur sur le plan. Relever la terre de','chaque côté et la distance à la façade.'),
+('05-halle-vue-haute.jpg','Vue éloignée 7–8 • Halle  /  L','On distingue la bande de sol sous les baies, la','trémie jaune et la pente au premier plan.','Relier L à A et mesurer le pied des trois baies,','puis le début du talus vers la trémie jaune.')]
+base=root/'sources/photos'
+for i,(file,title,a,b,d,e) in enumerate(items):
     x=14+(i%2)*199;y=36+(i//2)*58
     path([(x,y+53),(x+193,y+53)],'#bdcbc9',.22)
-    photo=next(base.glob(f'{prefix}*/{num}-*.jpg'))
+    photo=base/file
     from PIL import Image
     import io
     thumb=Image.open(photo);thumb.thumbnail((850,850));data=io.BytesIO();thumb.save(data,'JPEG',quality=90);data.seek(0)

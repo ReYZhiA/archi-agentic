@@ -1,5 +1,7 @@
 # archi-agentic
 
+[20 photographies originales du Bocard](sources/photos/) · [Plan des prises de vue](rendus/plan-prises-de-vue.png) · [Inventaire et correspondances Blender](sources/photos/inventaire.csv)
+
 ## Élévations nord et sud
 
 [Planche épurée A3 au 1/200](output/pdf/Bocard-elevations-epurees.pdf) · [Belvédère vu du bas](rendus/belvedere-aval.png) · [Maquette Blender](modele/Bocard-elevations.blend)

@@ -69,7 +69,7 @@ for o in [wall,objs['Appentis supérieur']]:
 baseworld=s.world
 s.world=s.world.copy();s.world.name='H • paysage C486'
 nt=s.world.node_tree;node=nt.nodes.new;link=nt.links.new
-img=bpy.data.images.load(str(next(Path('/tmp/codex-remote-attachments').glob('*/C486BF1B-*/*.jpg'))))
+img=bpy.data.images.load(str(root/'sources/photos/13-bois-vers-aval.jpg'))
 img.name='C486 • paysage aval';img.pack()
 photo=node('ShaderNodeTexImage');photo.image=img
 coord=node('ShaderNodeTexCoord');mapping=node('ShaderNodeMapping')
