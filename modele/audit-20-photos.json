@@ -1,0 +1,1175 @@
+{
+  "seuil_m3": 1e-06,
+  "sculta": "- terrain: V=2410 F=4820 WT=ok NM=0 B=0 g=1 vol=26179.782 bbox=[-18.00,-34.50,-1.50]..[60.00,18.00,19.11] size=[78.00,52.50,20.61]",
+  "niveaux": {
+    "plateau": {
+      "n": 2795,
+      "max_m": 3.8886718751740545e-06
+    },
+    "assise": {
+      "n": 130,
+      "max_m": 3.8886718751740545e-06
+    },
+    "pierre": {
+      "n": 130,
+      "max_m": 1.632922363281608e-05
+    },
+    "bandeau": {
+      "n": 130,
+      "max_m": 1.9813232423615545e-06
+    },
+    "pied aval": {
+      "n": 1,
+      "max_m": 7.397460954905455e-08
+    },
+    "seuil halle": {
+      "n": 1,
+      "max_m": 0
+    },
+    "parvis": {
+      "n": 1,
+      "max_m": 1.6021728516113498e-06
+    },
+    "seuil nord": {
+      "n": 1,
+      "max_m": 2.9779052734824063e-06
+    },
+    "murette": {
+      "n": 7,
+      "max_m": 6.67572021484375e-06
+    }
+  },
+  "contacts": [
+    {
+      "piece": "Corps haut amont",
+      "avant_m3": 0.034553586717970035,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Corps amont · retour bas ouest",
+      "avant_m3": 0.09553894819426861,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Corps amont · mur bas nord",
+      "avant_m3": 1.2294966749439091,
+      "apres_m3": 1.4365827597826867e-08,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Terrain sud · arrivée amont",
+      "avant_m3": 1.086405693097348e-05,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Corps haut · seuil nord",
+      "avant_m3": 0.09497796714376006,
+      "apres_m3": 8.257238353389113e-10,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Fosse · jambage inférieur nord p. 28",
+      "avant_m3": 0.02475124720062078,
+      "apres_m3": 2.7285135283124514e-08,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Fosse · soubassement nord 1",
+      "avant_m3": 0.03510061486127606,
+      "apres_m3": 1.1320938481532338e-07,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 00.00",
+      "avant_m3": 0.1382643945017839,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 00.01",
+      "avant_m3": 0.14346286315393048,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 00.02",
+      "avant_m3": 0.14866138424893266,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 00.03",
+      "avant_m3": 0.14086367618646595,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 00.04",
+      "avant_m3": 0.14606208582414887,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 00.05",
+      "avant_m3": 0.14860712015007238,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 01.00",
+      "avant_m3": 0.06578647908201536,
+      "apres_m3": 4.598644015144896e-15,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 01.01",
+      "avant_m3": 0.14606163670387254,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 01.02",
+      "avant_m3": 0.13826392607655724,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 01.03",
+      "avant_m3": 0.14346236073404942,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 01.04",
+      "avant_m3": 0.14789016824901624,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 01.05",
+      "avant_m3": 0.1384293307485061,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 01.06",
+      "avant_m3": 0.08558947560612565,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 02.00",
+      "avant_m3": 0.1434628830108498,
+      "apres_m3": 2.7562709238131163e-13,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 02.01",
+      "avant_m3": 0.14866142075073513,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 02.02",
+      "avant_m3": 0.1407478683875944,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 02.03",
+      "avant_m3": 0.1368621962281626,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 02.04",
+      "avant_m3": 0.12612380456492858,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 02.05",
+      "avant_m3": 0.13249200980652204,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 03.00",
+      "avant_m3": 0.06821475213401418,
+      "apres_m3": 1.185541122012224e-12,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 03.01",
+      "avant_m3": 0.1382639257201331,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 03.02",
+      "avant_m3": 0.14022722177279542,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 03.03",
+      "avant_m3": 0.1261263205700967,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 03.04",
+      "avant_m3": 0.11570075929003498,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 03.05",
+      "avant_m3": 0.11097271706242079,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 03.06",
+      "avant_m3": 0.06600102534798312,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 04.00",
+      "avant_m3": 0.1471936371738376,
+      "apres_m3": 2.759796319336572e-12,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 04.01",
+      "avant_m3": 0.12843448072073446,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 04.02",
+      "avant_m3": 0.11483628719464117,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 04.03",
+      "avant_m3": 0.10513320389501966,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 04.04",
+      "avant_m3": 0.09881307683915444,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 04.05",
+      "avant_m3": 0.10268660171393158,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 05.00",
+      "avant_m3": 0.06279741397972559,
+      "apres_m3": 1.6921144847126723e-12,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 05.01",
+      "avant_m3": 0.11695608688316968,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 05.02",
+      "avant_m3": 0.10162344546460943,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 05.03",
+      "avant_m3": 0.09469025332539183,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 05.04",
+      "avant_m3": 0.08748676058747663,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 05.05",
+      "avant_m3": 0.08407992040484025,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 05.06",
+      "avant_m3": 0.048824491590459956,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 06.00",
+      "avant_m3": 0.10406221469597425,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 06.01",
+      "avant_m3": 0.08751510176144547,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 06.02",
+      "avant_m3": 0.08141721836206661,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 06.03",
+      "avant_m3": 0.07568264933503406,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 06.04",
+      "avant_m3": 0.07140693725408744,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 06.05",
+      "avant_m3": 0.07317162367465221,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 07.00",
+      "avant_m3": 0.040025480296910096,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 07.01",
+      "avant_m3": 0.07348029014012192,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 07.02",
+      "avant_m3": 0.06502043194247166,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 07.03",
+      "avant_m3": 0.06334401539469933,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 07.04",
+      "avant_m3": 0.05905394925964052,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 07.05",
+      "avant_m3": 0.05700395131190324,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 07.06",
+      "avant_m3": 0.03202076200706093,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 08.00",
+      "avant_m3": 0.057173859415007036,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 08.01",
+      "avant_m3": 0.048962239190164916,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 08.02",
+      "avant_m3": 0.04824798849540838,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 08.03",
+      "avant_m3": 0.04589543844783194,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 08.04",
+      "avant_m3": 0.04385511912780233,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 08.05",
+      "avant_m3": 0.043946970911808596,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 09.00",
+      "avant_m3": 0.016714209374596223,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 09.01",
+      "avant_m3": 0.032796104574897886,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 09.02",
+      "avant_m3": 0.030720024161940113,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 09.03",
+      "avant_m3": 0.0315850758751203,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 09.04",
+      "avant_m3": 0.030382070340683794,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 09.05",
+      "avant_m3": 0.02976670475219763,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 09.06",
+      "avant_m3": 0.015562284479854851,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 10.00",
+      "avant_m3": 0.013631111672821918,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 10.01",
+      "avant_m3": 0.013008519664998407,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 10.02",
+      "avant_m3": 0.014872614809568644,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 10.03",
+      "avant_m3": 0.01585573816305499,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 10.04",
+      "avant_m3": 0.016004001287539663,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 10.05",
+      "avant_m3": 0.015049384575473475,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 11.00",
+      "avant_m3": 7.835659594400684e-05,
+      "apres_m3": 0,
+      "appui": "I • mur estimé 10.00",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 11.01",
+      "avant_m3": 0.00036798139983178186,
+      "apres_m3": 0,
+      "appui": "I • mur estimé 10.00",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 11.02",
+      "avant_m3": 0.0008301796686646377,
+      "apres_m3": 0,
+      "appui": "I • mur estimé 10.02",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 11.03",
+      "avant_m3": 0.0018059602910911522,
+      "apres_m3": 0,
+      "appui": "I • mur estimé 10.02",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 11.04",
+      "avant_m3": 0.002575682127337583,
+      "apres_m3": 0,
+      "appui": "I • mur estimé 10.03",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 11.05",
+      "avant_m3": 0.003149259060418614,
+      "apres_m3": 0,
+      "appui": "I • mur estimé 10.05",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "I • mur estimé 11.06",
+      "avant_m3": 0.0012059004107098444,
+      "apres_m3": 0,
+      "appui": "I • mur estimé 10.05",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Appentis supérieur",
+      "avant_m3": 2.8463519654110385e-06,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 1.862645149230957e-08
+    },
+    {
+      "piece": "Annexe sud du broyeur",
+      "avant_m3": 3.922835355592406e-05,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Atelier amont",
+      "avant_m3": 1.4887549374988342e-06,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère amont estimé · bandeau",
+      "avant_m3": 0.6083290916015501,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère amont estimé · montant bas",
+      "avant_m3": 0.4505907009534693,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère amont estimé · montant bas.001",
+      "avant_m3": 0.4505893734259984,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère amont estimé · montant bas.002",
+      "avant_m3": 0.45059070095346887,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère amont estimé · montant bas.003",
+      "avant_m3": 0.4505900371897316,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère amont estimé · soubassement en pierre",
+      "avant_m3": 13.138331561637191,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Vestige · hauteur conventionnelle",
+      "avant_m3": 1.190001288652411,
+      "apres_m3": 4.574712833205583e-08,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Vestige · hauteur conventionnelle.001",
+      "avant_m3": 0.5141292311530123,
+      "apres_m3": 1.514787096103236e-09,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Vestige · hauteur conventionnelle.002",
+      "avant_m3": 0.17976325786303732,
+      "apres_m3": 8.66065078882287e-09,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère · soubassement en pierre",
+      "avant_m3": 7.41762974150867,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère · bandeau",
+      "avant_m3": 0.03887650688631093,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Grand pignon intermédiaire",
+      "avant_m3": 5.874230766346136e-06,
+      "apres_m3": 2.7065764636426805e-07,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère · montant bas",
+      "avant_m3": 0.00032107988975308343,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère · montant bas.001",
+      "avant_m3": 0.0025024046400509616,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère · montant bas.002",
+      "avant_m3": 0.006456159013048349,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Belvédère · montant bas.003",
+      "avant_m3": 0.0178405174772062,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Plateforme A · page 10",
+      "avant_m3": 0.08795885590297868,
+      "apres_m3": 3.059635968258583e-08,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Grand pignon · soubassement sud du gradin",
+      "avant_m3": 1.561162359976255e-05,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Pignon bas intermédiaire",
+      "avant_m3": 2.07856530018697e-05,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Soubassement interprété de l’auvent",
+      "avant_m3": 0.03956993482071517,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Auvent · soubassement du muret sud",
+      "avant_m3": 0.19421600021255017,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Auvent · tablette basse du muret sud",
+      "avant_m3": 0.005344105760304425,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "Auvent · dalle découverte au droit des socles",
+      "avant_m3": 0.6662022427220836,
+      "apres_m3": 2.0049070613577913e-09,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 00.00",
+      "avant_m3": 0.0790841943987506,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 01.00",
+      "avant_m3": 0.03769593748680844,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 02.00",
+      "avant_m3": 0.07857112081161124,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 03.00",
+      "avant_m3": 0.03279735674571679,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 04.00",
+      "avant_m3": 0.041612688173049465,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 05.00",
+      "avant_m3": 0.011793009857113925,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 06.00",
+      "avant_m3": 0.004833924652338793,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 01.01",
+      "avant_m3": 0.08201857784524469,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 03.01",
+      "avant_m3": 0.05001026562727196,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 05.01",
+      "avant_m3": 0.017597277596528304,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 00.01",
+      "avant_m3": 0.08171819528108694,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 02.01",
+      "avant_m3": 0.05683482369133645,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 04.01",
+      "avant_m3": 0.028494435439512755,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 06.01",
+      "avant_m3": 0.0036631525362710556,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 01.02",
+      "avant_m3": 0.06690028035014804,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 03.02",
+      "avant_m3": 0.04100851533131434,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 05.02",
+      "avant_m3": 0.015865699838552468,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 00.02",
+      "avant_m3": 0.08172050767478466,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 02.02",
+      "avant_m3": 0.05358024729293377,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 04.02",
+      "avant_m3": 0.028437268052186573,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 06.02",
+      "avant_m3": 0.0036631495981788837,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 01.03",
+      "avant_m3": 0.06614997248013894,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 03.03",
+      "avant_m3": 0.04100716757146817,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 05.03",
+      "avant_m3": 0.015864355935437228,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 00.03",
+      "avant_m3": 0.07844802042915523,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 02.03",
+      "avant_m3": 0.05340066167617983,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 04.03",
+      "avant_m3": 0.02825768394960132,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 06.03",
+      "avant_m3": 0.0035285762686761485,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 01.04",
+      "avant_m3": 0.06556684751190352,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 03.04",
+      "avant_m3": 0.04042404311045311,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 05.04",
+      "avant_m3": 0.015281231492765505,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 00.04",
+      "avant_m3": 0.07954657643869928,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 02.04",
+      "avant_m3": 0.052426292197464704,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 04.04",
+      "avant_m3": 0.02728331343346024,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 06.04",
+      "avant_m3": 0.0028358195613396604,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 01.05",
+      "avant_m3": 0.0644978229586675,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 03.05",
+      "avant_m3": 0.039355017429466586,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 05.05",
+      "avant_m3": 0.014212205045301312,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 00.05",
+      "avant_m3": 0.07613084825175798,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 02.05",
+      "avant_m3": 0.051357264893448114,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 04.05",
+      "avant_m3": 0.02621428218936451,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 06.05",
+      "avant_m3": 0.002160430173229544,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 01.06",
+      "avant_m3": 0.06813129592044585,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 03.06",
+      "avant_m3": 0.04110763745196806,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 05.06",
+      "avant_m3": 0.014083971671641184,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 00.06",
+      "avant_m3": 0.041622743502004685,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 02.06",
+      "avant_m3": 0.027376465905744406,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 04.06",
+      "avant_m3": 0.013753481153610015,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    },
+    {
+      "piece": "L • mur estimé 06.06",
+      "avant_m3": 0.0009186198947574902,
+      "apres_m3": 0,
+      "appui": "Site • surface de présentation",
+      "jeu_min_m": 0.0
+    }
+  ],
+  "apres": {
+    "objets": 1575,
+    "bati": [],
+    "terrain": []
+  },
+  "brut": {
+    "objets": 1575,
+    "bati": [],
+    "terrain": []
+  },
+  "photos_embarquees": 20
+}

@@ -5,6 +5,20 @@ from pathlib import Path
 s=bpy.context.scene
 o=s.objects['Site • surface de présentation']
 results=[];missing=[];initial='--initial' in sys.argv
+photos = Path(bpy.data.filepath).stem == 'Bocard-20-photos'
+assises = photos or Path(bpy.data.filepath).stem == 'Bocard-assises'
+def appui(x,y,z):
+    # Ne prolonger le profil que par une chaîne de solides en contact.
+    for prefix in ('Belvédère · ', 'Belvédère amont estimé · '):
+        for suffix in ('soubassement en pierre','bandeau'):
+            ob=s.objects[prefix+suffix]
+            hit,base,_,_=ob.ray_cast((x,y,-2),(0,0,1))
+            if hit and abs(base.z-z)<=.001:
+                ok,haut,_,_=ob.ray_cast((x,y,15),(0,0,-1))
+                assert ok
+                z=haut.z
+    return z
+
 def sol(x,y):
     ok,p,_,_=o.ray_cast(Vector((x,y,30)),Vector((0,0,-1)))
     if not ok and initial:
@@ -14,18 +28,26 @@ def sol(x,y):
 def ctl(face,label,a,b,fix,low,high=None,step=.005):
     count=math.ceil((b-a)/step)+1
     rows=[]
+    terre=[]
+    soutenu=assises and face=='S' and label in ('Atelier médian','Grand pignon intermédiaire')
     for j in range(count):
         v=a+(b-a)*j/(count-1)
         z=sol(v,fix) if face in 'NS' else sol(fix,v)
         if z is None:continue
         bot=low(v) if callable(low) else low
         top=high(v) if callable(high) else high
+        if soutenu:
+            terre.append((bot-z,z))
+            z=appui(v,fix,z)
         rows.append((v,z,bot-z,None if top is None else z-top,z-bot))
     if not rows:
         results.append(dict(face=face,zone=label,n=count,valides=0));return
     gap=max(rows,key=lambda r:r[2]);bury=max(rows,key=lambda r:r[4]);excess=max(rows,key=lambda r:r[3] or 0)
     print(face,label,count,'vide',round(gap[2],4),'à',round(gap[0],3),'recouvrement',round(bury[4],3),'à',round(bury[0],3),'excès',round(excess[3] or 0,4))
     results.append(dict(face=face,zone=label,n=count,valides=len(rows),vide=max(0,gap[2]),recouvrement=bury[4],position=bury[0],exces=excess[3],max_sol=max(r[1] for r in rows)))
+    if terre:
+        results[-1].update(vide_sur_terre_seule=max(0,max(d for d,_ in terre)),
+                           sondages_sur_maconnerie=sum(r[1]-p[1]>.001 for r,p in zip(rows,terre)))
 def mur(face,name,a,b,high=None,extra=()):
     axis=1 if face in 'NS' else 0;sgn=1 if face in 'NE' else -1
     edges=[]
@@ -66,5 +88,10 @@ for y in [-10.011,-9,-8,-7,-6,-5,-4,-3,-2,-1.499]:
 print('Total',sum(r['n'] for r in results),'valides',sum(r['valides'] for r in results),'manquants',len(missing))
 initial='--initial' in sys.argv
 out=Path(__file__).resolve().parents[1]/'modele'
-(out/('controle-avant.json' if initial else 'controle-facades.json')).write_text(json.dumps(dict(controles=results,absents=missing),indent=2,ensure_ascii=False))
+assemblages = Path(bpy.data.filepath).stem == 'Bocard-assemblages'
+fichier='controle-avant.json' if initial else 'controle-facades.json'
+if assemblages:fichier='controle-assemblages.json'
+if assises:fichier='controle-assises.json'
+if photos:fichier='controle-20-photos.json'
+(out/fichier).write_text(json.dumps(dict(controles=results,absents=missing),indent=2,ensure_ascii=False))
 if not initial:assert all(r['vide']<=.001 and (r['exces'] or 0)<=.001 for r in results)
