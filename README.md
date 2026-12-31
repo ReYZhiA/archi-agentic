@@ -35,7 +35,7 @@ cd archi-agentic
 
 Ouvrir [Bocard-quatre-facades.blend](modele/Bocard-quatre-facades.blend) dans Blender (version testée 4.3.2) pour modifier la maquette. La version antérieure est consultable dans [Bocard.glb](modele/Bocard.glb). Le GLB texturé et la comparaison photo illustrent une version antérieure.
 
-Le [rapport](RAPPORT.md) détaille les dernières modifications, les incertitudes et les outils nécessaires pour régénérer les fichiers. Les trois PDF de référence sont regroupés dans [sources](sources/).
+Le [rapport](RAPPORT.md) documente la maquette de base, ses contrôles et les outils nécessaires pour la reconstruire. Les trois PDF de référence sont regroupés dans [sources](sources/).
 
 ## Sources de la reconstruction 3D
 
@@ -56,6 +56,14 @@ La photographie de la page 9 est rectifiée et projetée sur le pignon Est. Les 
 ## Maquette métrique
 
 [Scène Blender modifiable](modele/Bocard.blend) · [Export GLB](modele/Bocard.glb) · [Paramètres JSON](modele/releve.json)
+
+[Élévations et profils des sols au 1/200 sur A3](output/pdf/Bocard-elevations.pdf) · [Nord](rendus/nord.png) · [Sud](rendus/sud.png) · [Est](rendus/est.png)
+
+Dans la [copie Blender avec terrain](modele/Bocard-elevations.blend), l’image 1 sélectionne la caméra nord et l’image 2 la caméra sud. Les deux collections de terrain représentent les abords des façades. Le profil de l’A2 et les photos cotées guident les raccords estimés entre les accès. Le zéro correspond au seuil de la halle. Les planches distinguent les sols intérieurs du terrain extérieur.
+
+Les scènes 02 et 03 de cette copie montrent le soutènement nord [en oblique](rendus/mur-nord-oblique.png) et [depuis le bas](rendus/mur-nord-bas.png). La page 3 du PDF compare la maquette aux deux photos du mur. Le double trait transversal de l’A2 donne environ 9,9 m de longueur et 0,51 m d’épaisseur. Le dénivelé estimé de 5,9 m suppose que le palier haut prolonge le seuil nord et que le palier bas rejoint le sol du broyeur. La hauteur du couronnement et le détail des pierres restent à relever.
+
+Cette copie conserve le vestige du laboratoire hors rendu, car son altitude est inconnue. Un retour de maçonnerie estimé ferme les 40 cm entre le soubassement du grand atelier et la halle. La scène d’origine reste inchangée.
 
 [Grand pignon](rendus/interieur-grand-pignon.png) · [Ateliers des cuves et du broyeur](rendus/interieur-ateliers-amont.png) · [Fosse et passerelle sud](rendus/interieur-fosse.png) · [Détails métriques des escaliers](modele/Bocard-escaliers.glb)
 
