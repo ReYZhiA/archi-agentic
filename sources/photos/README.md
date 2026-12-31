@@ -1,6 +1,12 @@
 # Le Bocard · 20 photographies de terrain
 
-[Plan des vues et des repères](../../rendus/plan-prises-de-vue.png) · [Inventaire CSV](inventaire.csv) · [Empreintes SHA-256](SHA256SUMS)
+[**Plan cliquable des 20 photos · PDF A3 au 1:250**](../../output/pdf/Bocard-plan-20-photos.pdf) · [Aperçu PNG](../../rendus/plan-20-photos.png)
+
+[![Plan des 20 photos et direction des regards](../../rendus/plan-20-photos.png)](../../output/pdf/Bocard-plan-20-photos.pdf)
+
+Les numéros 01 à 20 correspondent aux noms des JPEG. Chaque flèche indique la direction du regard. Lorsque le numéro est décalé, le petit point marque le départ de la flèche. Les vues 05 et 20 sont prises de loin et ramenées en bord de plan. Les vues 16 et 17 partagent une station approximative. Les liens du PDF sont actifs après téléchargement.
+
+[Plan des 9 stations et des repères A à L](../../rendus/plan-prises-de-vue.png) · [Inventaire CSV](inventaire.csv) · [Empreintes SHA-256](SHA256SUMS)
 
 Les liens ouvrent les JPEG transmis, conservés octet pour octet. La première série apporte 19 vues. La seconde apporte la vue 10 et répète la vue 17, conservée une seule fois. La capture d’écran de référence est exclue.
 

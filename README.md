@@ -1,6 +1,6 @@
 # archi-agentic
 
-[20 photographies originales du Bocard](sources/photos/) · [Plan des prises de vue](rendus/plan-prises-de-vue.png) · [Inventaire et correspondances Blender](sources/photos/inventaire.csv)
+[20 photographies originales du Bocard](sources/photos/) · [Plan interactif des 20 photos](output/pdf/Bocard-plan-20-photos.pdf) · [Plan des 9 stations de relevé](rendus/plan-prises-de-vue.png) · [Inventaire et correspondances Blender](sources/photos/inventaire.csv)
 
 ## Élévations nord et sud
 
