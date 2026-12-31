@@ -43,20 +43,43 @@ bois = sorted((o for o in objets if o.name.startswith("Plateforme triangulaire p
 a, b, pointe = p.triangle
 nu = b[1]
 z = p.niveau_platelage
-proche(bornes(bois[0])[1][1]-bornes(bois[0])[1][0], 2.50)
-largeurs = []
-for o in bois:
-    (xl,xr), (yl,yr), (_,haut) = bornes(o)
-    largeurs.append(yr-yl)
-    proche(haut,z)
-    x = (xl+xr)/2
-    y = a[1]+(x-a[0])*(pointe[1]-a[1])/(pointe[0]-a[0])
-    for offset, prefixe in ((-.002,"Terrain sud"),(.002,"Plateforme triangulaire")):
-        sol, nom = impact(x,y+offset,z+.012)
-        assert nom.startswith(prefixe), (x,y,nom)
-        proche(sol,z)
-assert all(i>j for i,j in zip(largeurs,largeurs[1:]))
-print(f"{len(bois)} planches. Contact terrain et bois de niveau sur toute la diagonale.")
+if not bois:
+    import relief_photos as rp
+    bois=sorted([o for o in objets if o.name.startswith("H • lame longitudinale")],key=lambda o:bornes(o)[0][1])
+    assert len(bois)==18
+    for o in bois:
+        proche(bornes(o)[2][1],z)
+        for v in o.data.vertices:
+            x,y,_=o.matrix_world@v.co
+            assert nu-y<=rp.largeur(x)+.0001
+    proche(rp.largeur(a[0]),2.50)
+    for x in [-3.6,-3.15,-2.31,-1.92]:
+        y=nu-rp.largeur(x)
+        h,n=impact(x,y-.01,z+.025)
+        assert n.startswith('H • sentier'),n
+        proche(h,z)
+    for x in [-1.17,-.55,.55,1.9]:
+        h,n=impact(x,nu-rp.largeur(x)-.10,z+.02)
+        assert n.startswith('H • talus') and h<z-.3,(x,n,h)
+    for x in [-3.65,-3.1,-2.5]:
+        proche(impact(x,-.45,14.4)[0],13.983057)
+        proche(impact(x,0,14.4)[0],13.97468)
+    print("H • 18 lames, largeur p. 26, sentier et vide aval contrôlés. I • palier vérifié.")
+else:
+    proche(bornes(bois[0])[1][1]-bornes(bois[0])[1][0], 2.50)
+    largeurs = []
+    for o in bois:
+        (xl,xr), (yl,yr), (_,haut) = bornes(o)
+        largeurs.append(yr-yl)
+        proche(haut,z)
+        x = (xl+xr)/2
+        y = a[1]+(x-a[0])*(pointe[1]-a[1])/(pointe[0]-a[0])
+        for offset, prefixe in ((-.002,"Terrain sud"),(.002,"Plateforme triangulaire")):
+            sol, nom = impact(x,y+offset,z+.012)
+            assert nom.startswith(prefixe), (x,y,nom)
+            proche(sol,z)
+    assert all(i>j for i,j in zip(largeurs,largeurs[1:]))
+    print(f"{len(bois)} planches. Contact terrain et bois de niveau sur toute la diagonale.")
 
 for cote in ("est","ouest"):
     bas = bornes(objets["Couverture basse sud p. 26 · "+cote])
@@ -117,7 +140,10 @@ for x in (x0+.055,(x0+p.jambages[1])/2,p.jambages[1]-.12):
         y = y0+(m.etroite.y[0]+1.4-y0)*i/64
         sol, nom = impact(x,y,z0+.05)
         proche(sol,z0)
-        plafond, nom = impact(x,y,z0+.05,1)
+        # Un rayon peut traverser le joint entre lames. Vérifier tout obstacle sous 2 m.
+        ok, pt, _, _, ob, _ = bpy.context.scene.ray_cast(graphe,Vector((x,y,z0+.05)),Vector((0,0,1)),distance=8)
+        if not ok: continue
+        plafond, nom = pt.z, ob.name
         assert plafond-z0>=2., (x,y,plafond,nom)
 for i in range(41):
     y = m.etroite.y[0]+1.4+(yb-m.etroite.y[0]-1.4)*i/40

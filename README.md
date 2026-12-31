@@ -1,5 +1,15 @@
 # archi-agentic
 
+## Relief extérieur et vues des quatre côtés
+
+[Maquette Blender](modele/Bocard-quatre-facades.blend) · [Carnet A3](output/pdf/Bocard-topographie.pdf) · [Vues PNG](output/Bocard-vues.zip)
+
+[Élévations nord et sud au 1:100 sur A1](output/pdf/Bocard-elevations-nord-sud.pdf) · [Avant et après](rendus/topographie/controle-facades.png) · [Profil des cuves](rendus/topographie/controle-cuves.png) · [Version précédente](modele/Bocard-topographie-nord.blend)
+
+![Élévations nord et sud](rendus/Bocard-elevations-nord-sud.png)
+
+La scène **01 • Topographie générale** présente le terrain avec des courbes de niveau tous les mètres. Les élévations sont orthographiques et à la même échelle. Les vues en transparence superposent une seconde passe sans terrain. Les pentes sont interprétées à partir des photos et des cotes disponibles.
+
 ## Reprendre le projet sur un autre PC
 
 [Télécharger la branche work en ZIP](https://github.com/ReYZhiA/archi-agentic/archive/refs/heads/work.zip), puis extraire le dossier entier. Pour conserver l’historique et récupérer les prochaines mises à jour, utiliser Git à la place du ZIP.
@@ -9,7 +19,7 @@ git clone --branch work https://github.com/ReYZhiA/archi-agentic.git
 cd archi-agentic
 ```
 
-Ouvrir [Bocard.blend](modele/Bocard.blend) dans Blender (version testée 4.3.2) pour modifier la maquette. Pour consulter la géométrie actuelle, utiliser [Bocard.glb](modele/Bocard.glb). Le GLB texturé et la comparaison photo illustrent une version antérieure.
+Ouvrir [Bocard-quatre-facades.blend](modele/Bocard-quatre-facades.blend) dans Blender (version testée 4.3.2) pour modifier la maquette. La version antérieure est consultable dans [Bocard.glb](modele/Bocard.glb). Le GLB texturé et la comparaison photo illustrent une version antérieure.
 
 Le [rapport](RAPPORT.md) détaille les dernières modifications, les incertitudes et les outils nécessaires pour régénérer les fichiers. Les trois PDF de référence sont regroupés dans [sources](sources/).
 

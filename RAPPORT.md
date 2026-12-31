@@ -1,5 +1,49 @@
 # Reconstruction du Bocard, bâtiment 6
 
+## Relief extérieur et vues des quatre côtés
+
+[Maquette Blender](modele/Bocard-quatre-facades.blend) · [Carnet A3](output/pdf/Bocard-topographie.pdf) · [Vues PNG](output/Bocard-vues.zip)
+
+[Élévations nord et sud au 1:100 sur A1](output/pdf/Bocard-elevations-nord-sud.pdf) · [Avant et après](rendus/topographie/controle-facades.png) · [Profil des cuves](rendus/topographie/controle-cuves.png) · [Version précédente](modele/Bocard-topographie-nord.blend)
+
+![Élévations nord et sud](rendus/Bocard-elevations-nord-sud.png)
+
+La scène **01 • Topographie générale** présente le terrain avec des courbes de niveau tous les mètres. Les élévations sont orthographiques et à la même échelle. Les vues en transparence superposent une seconde passe sans terrain. Les pentes sont interprétées à partir des photos et des cotes disponibles.
+
+Le sol amont du belvédère arrive au bas des briques. La profondeur du creux se limite à la hauteur des briques. Le fond horizontal proposé à +8,14 m, le pied du talus entre I et J, les niveaux autour des vestiges K, le muret L et les limites extérieures restent à vérifier. Les profils nord et sud du carnet sont extraits du maillage à Y = +6,30 m et −21,80 m. Le zéro est le seuil de la halle.
+
+### Vérification des quatre côtés
+
+Les points contrôlés sont des échantillons de la maquette. La précision numérique ne vaut pas précision du relevé. Les profils au droit des murs sont distincts des vues lointaines où le premier plan masque le bâti. Le PDF des façades reprend le dessin au trait de la planche A2 La Laverie, au 1:100 sur A1 pour loger les deux élévations. Imprimer à 100 % et vérifier que la barre de 10 m mesure 100 mm.
+
+| Secteur | Résultat et hypothèse |
+| --- | --- |
+| Cuves, nord | Le recouvrement local maximal du soubassement passe de 1,82 à 0,59 m. Le sol courant à +6,35 m suit le pied du mur à +6,33 m. Le plancher est à +6,277 m. La cassure à la jonction du broyeur reste estimée. |
+| Cuves, sud | Le belvédère atteint +8,14 m, environ 1,86 m au-dessus du plancher. La baie basse conserve 0,78 m de dégagement. La pente adjacente et le fond horizontal sont hypothétiques. |
+| Annexe et broyeur, sud | L’appui de fenêtre de l’annexe passe de 0,09 m à 0,82 m au-dessus du terrain. L’assise sous le broyeur suit le dernier décrochement de 65 mm de largeur. |
+| Parvis, est | Une assise supposée reprend le vide de 0,59 m sous le retour du pignon bas. Ajustement au seuil, au bord de la dalle et aux angles de l’auvent. |
+| Corps haut, ouest | Le terrain a été abaissé de 0,25 à 0,35 m au droit du pignon. Le soubassement reste enterré dans le versant. La portion aveugle de l’annexe, sous le chemin, reste particulièrement incertaine. |
+
+Le [contrôle final](modele/controle-facades.json) compte 29 851 points valides sur 29 851 prévus. La [comparaison initiale](modele/controle-avant.json) est partielle avec 879 rayons sans sol au bord de l’auvent. Les limites hautes hors baies sont des hypothèses de raccord. Les recouvrements des fondations, des dalles et des murs contre terre ne représentent pas une hauteur de façade habitable occultée. Le contrôle complémentaire du nord couvre 9 956 points, dont certains recoupent les points précédents.
+
+Pour régénérer les vues depuis la racine avec Sculta, Blender 4.3 et Python (Pillow, ReportLab et polices DejaVu Sans et Noto Sans, avec Poppler pour les aperçus), lancer les commandes suivantes. Les passes intermédiaires sont écrites dans `/tmp/site-*.png`.
+
+```sh
+FINAL=1 VUES="nord-cuves est-dalle ouest-hauteur sud-annexe nord-atelier nord-median nord-angle nord sud est ouest bati-nord bati-sud bati-est bati-ouest ensemble plan nord-haut sud-haut est-haut ouest-haut" blender -b modele/Bocard-belvedere-briques.blend --python-exit-code 1 -P scripts/topographie.py
+blender -b modele/Bocard-quatre-facades.blend --python-exit-code 1 -P scripts/verifier_nord.py
+blender -b modele/Bocard-topographie.blend --python-exit-code 1 -P scripts/avant_nord.py
+blender -b modele/Bocard-topographie-nord.blend --python-exit-code 1 -P scripts/avant_facades.py -P scripts/coupes_cuves.py -P scripts/verifier_facades.py -- --initial
+blender -b modele/Bocard-quatre-facades.blend --python-exit-code 1 -P scripts/coupes_cuves.py -P scripts/verifier_facades.py -P scripts/traits_facades.py
+python3 scripts/elevations_NS.py
+pdftoppm -scale-to 3200 -png -singlefile output/pdf/Bocard-elevations-nord-sud.pdf rendus/Bocard-elevations-nord-sud
+python3 scripts/vues_site.py
+pdftoppm -f 8 -l 8 -singlefile -scale-to 2000 -png output/pdf/Bocard-topographie.pdf rendus/topographie/controle-facades
+pdftoppm -f 9 -l 9 -singlefile -scale-to 2000 -png output/pdf/Bocard-topographie.pdf rendus/topographie/controle-cuves
+pdftoppm -f 7 -l 7 -singlefile -scale-to 2000 -png output/pdf/Bocard-topographie.pdf rendus/topographie/controle-nord
+```
+
+### Détails du bâti et versions antérieures
+
 La planche A2 situe les ateliers en gradins au-dessus de la halle et fournit les nus corrigés de plusieurs murs. La maquette réunit les observations des photos 9 et 10 autour d’un même poteau d’auvent, confirmé par l’utilisateur. Elle comprend le mur aval photographié et une restitution indicative du mur amont du belvédère. Le sommet du pignon bas, réservé au contrôle, se projette à 9,8 px du sommet photographié page 9 sur une image de 1008 px de large. [Superposition sur la photographie](rendus/superposition-p9.jpg)
 
 ## Relevé intérieur, pages 15 à 29
@@ -10,7 +54,7 @@ Les 15 pointages transmis donnent les positions et les directions des prises de 
 
 **Cuves et broyeur, pages 20 à 24.** Les deux salles communiquent par le passage de la page 21, large de **0,90 m**, avec une montée de **1,80 m** entre les niveaux **+6,277 m** et **+8,077 m**. La poutre de l’atelier des cuves mesure **14,00 m**, à **3,86 m** sous poutre. La largeur libre modélisée de cet atelier est de **7,94 m** suivant les parois A2. La photographie indique **8,34 m** et les deux extrémités de cette cote restent à préciser. Le broyeur occupe une salle à décroché, large de **5,40 m** dans sa partie étroite et longue de **13,20 m**. Son escalier dessert la galerie à **+11,577 m**, niveau estimé en rattachant la cote de **3,50 m** à la circulation. La passerelle de **3,20 m** rejoint la première volée de la page 24, large de **0,80 m**, d’une montée de **1,60 m**. Les courses des deux volées cotées suivent les marches dessinées sur l’A2. La volée suivante de la page 24 reste à relever. La cuve, les cellules, le broyeur et la vis de transport sont des volumes simplifiés. [Vue des ateliers](rendus/interieur-ateliers-amont.png) · [GLB des deux escaliers cotés](modele/Bocard-escaliers.glb)
 
-**Façade sud, photo 26.** Les deux pans bas s’arrêtent au nu du mur. Le décrochement de **1,70 m** se mesure entre leurs rives et celles du petit pignon de **3,30 m**, de chaque côté. Le faîtage A2 est conservé. La position de la brisure et le profil des noues sont interprétés. Le platelage, à **1,65 m** sous la rive basse, mesure **2,50 m** perpendiculairement au mur à son extrémité large. La pointe rejoint le bout du toit droit, soit **6,35 m** le long du mur dans la maquette. Cette longueur est un minimum déduit de l’emprise, son prolongement éventuel reste inconnu. Le terrain local rejoint les 33 planches à niveau le long de la diagonale. Le profil de l’approche et la hauteur de la baie basse sont estimés. [Comparaison avec la photo et coupe de l’accès](output/pdf/Bocard-facade-sud.pdf) · [Vue plongeante](rendus/acces-sud.png)
+**Façade sud, photo 26.** Les deux pans bas s’arrêtent au nu du mur. Le décrochement de **1,70 m** se mesure entre leurs rives et celles du petit pignon de **3,30 m**, de chaque côté. Le faîtage A2 est conservé. La position de la brisure et le profil des noues sont interprétés. Le platelage, à **1,65 m** sous la rive basse, mesure **2,50 m** perpendiculairement au mur à son extrémité large. La pointe rejoint le bout du toit droit, soit **6,35 m** le long du mur dans la maquette. Cette longueur est un minimum déduit de l’emprise, son prolongement éventuel reste inconnu. La version topographique comporte 18 lames longitudinales, avec un accès de plain-pied en amont et une rive libre en aval. Le profil de l’approche et la hauteur de la baie basse sont estimés. [Comparaison avec la photo et coupe de l’accès](output/pdf/Bocard-facade-sud.pdf) · [Vue plongeante](rendus/acces-sud.png)
 
 **Entrée sous le bois.** Le départ de la volée est pris au niveau du platelage, à **+15,485 m**. La dernière marche est sous le chevêtre. Le palier extérieur tourne vers la porte, le seuil en pierre et le passage intérieur jusqu’au repère B, à **+13,063 m**. Le seuil reste estimé à **0,92 m** sous la banquette de la fosse. Il en résulte une descente de **2,42 m**, répartie par hypothèse en 14 hauteurs de 17,3 cm pour des girons de 28 cm. Le contrôle dans la scène donne **1,96 m** sous le chevêtre, **2,32 m** sous les planches au milieu du palier et **2,01 m** sous le linteau de la porte. La photo ne permet pas de confirmer le nombre de marches ni le niveau du seuil. [Coupe de l’accès](rendus/seuil-sud.png)
 
