@@ -31,6 +31,36 @@ for ob in [bpy.data.objects['Pignon photographié'], bpy.data.objects['Bardage h
                 pos = ob.matrix_world @ local
                 uv.data[index].uv = (pos.y/width,pos.z/height)
 
+if (temp/'brique.jpg').is_file():
+    wall = json.loads((root/'modele/ajustement.json').read_text())['laverie']['belvedere']
+    if 'bandeau' in wall:
+        p5 = json.loads((root/'modele/laverie.json').read_text())['reperes_mur_p5']
+        mur_finishes = [
+            ('Belvédère · panneau de brique', 'Brique rectifiée', 'brique.jpg', 'EXTEND',
+             wall['y'], [wall['bandeau'][1], wall['mur']]),
+            ('Belvédère · soubassement en pierre', 'Moellons échantillonnés', 'moellons.jpg', 'REPEAT',
+             [0, p5['dimensions_echantillon_m'][0]], [0, p5['dimensions_echantillon_m'][1]]),
+        ]
+        for prefix, title, filename, mode, (left,right), (bottom,top) in mur_finishes:
+            facade = bpy.data.materials.new(f'{title} · Bocard, page 5')
+            facade.use_nodes = True
+            tex = facade.node_tree.nodes.new('ShaderNodeTexImage')
+            tex.image = bpy.data.images.load(str(temp/filename))
+            tex.extension = mode
+            bsdf = facade.node_tree.nodes.get('Principled BSDF')
+            bsdf.inputs['Roughness'].default_value = .92
+            facade.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
+            for ob in [ob for ob in scene.objects if ob.name.startswith(prefix)]:
+                ob.data.materials.append(facade)
+                uv = ob.data.uv_layers.new(name='Façade Est du mur à piliers')
+                for face in ob.data.polygons:
+                    if face.normal.x > .99:
+                        face.material_index = len(ob.data.materials)-1
+                        for index in face.loop_indices:
+                            vertex = ob.data.vertices[ob.data.loops[index].vertex_index]
+                            pos = ob.matrix_world @ vertex.co
+                            uv.data[index].uv = ((pos.y-left)/(right-left),(pos.z-bottom)/(top-bottom))
+
 # Subdued reference colours distinguish the reconstructed volumes from the
 # measured facade. The original model and its metric coordinates are retained.
 for name, colour in {
@@ -56,7 +86,7 @@ for ob in [o for o in scene.objects if o.type=='MESH']:
                   ob.data.materials[face.material_index].name in ('Couverture','Couvertures des ateliers')]
     if not roof_faces:
         continue
-    rusty = ob.name.startswith(('Versant halle','Pignon bas','Grand pignon','Auvent'))
+    rusty = ob.name.startswith(('Versant halle','Pignon bas','Grand pignon','Auvent','Toit du petit pignon B'))
     ob.data.materials.append(roof_finishes['rust' if rusty else 'grey'])
     uv = ob.data.uv_layers.active or ob.data.uv_layers.new(name='Surface in metres')
     for face in roof_faces:

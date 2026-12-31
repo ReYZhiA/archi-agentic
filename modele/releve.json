@@ -13,6 +13,23 @@
       "milieu": 6.85,
       "droite": 2.61
     },
+    "allege_fenetre_droite_p9": 1.20,
+    "largeur_face_cadre_fenetre_droite_p9": 0.09,
+    "fenetre_p8": {
+      "allege": 1.13,
+      "hauteur": 1.15
+    },
+    "hauteur_porte_p2": 2.92,
+    "hauteurs_annotees_hors_porte_p2_m": [4.03, 6.56],
+    "hauteurs_annotees_p3_m": [1.80, 3.05, 4.86],
+    "hauteur_annotee_p4_m": 4.00,
+    "jonction_toitures_p1": {
+      "longueur_annotee": 8.27,
+      "pente_degres": 16,
+      "denivele": 2.28
+    },
+    "ressaut_p6": 0.25,
+    "ecart_rives_p7": 0.60,
     "travees_x": [
       [
         383,
@@ -41,10 +58,18 @@
       ]
     ],
     "mur_haut_p5": 9.92,
+    "sous_bandeau_mur_p5": 6.0,
+    "du_bandeau_au_sommet_p5": 3.92,
     "ouverture_p7": 1.5,
     "egout_p7": 3.5,
     "egout_au_dessus_plateforme_p10": 4.04,
-    "plateforme_p10": 0.43
+    "plateforme_p10": 0.43,
+    "ressaut_intermediaire_plateforme_p10": 0.55,
+    "ressaut_aval_plateforme_p10": 0.70,
+    "petit_pignon_p10": {
+      "sommet_depuis_plateforme": 2.63,
+      "traverse_depuis_plateforme": 2.05
+    }
   },
   "estimees": {
     "note": "Limites de volumes interprétées sur le plan. Calage du pignon moyennant une façade plane.",
@@ -145,7 +170,7 @@
           472.98
         ]
       ],
-      "note": "Sommet et pied visible du poteau extérieur. Son association avec le poteau de 3,50 m de la page 7 est hypothétique."
+      "note": "Sommet et pied du poteau extérieur confirmé commun aux pages 9 et 10. Les 3,50 m de la page 7 servent de rappel dans l’ajustement de la hauteur."
     }
   },
   "supposees": {
@@ -155,6 +180,11 @@
     "hauteur_camera_p9": 1.6,
     "epaisseur_murs": 0.18,
     "epaisseur_toit": 0.1,
+    "petit_pignon_p10": {
+      "section_montants": 0.14,
+      "debord_couverture": 0.10,
+      "epaisseur_seuil": 0.12
+    },
     "m_par_pixel_y_hors_halle": 0.063,
     "auvent": {
       "rect": [
@@ -172,7 +202,7 @@
       "hauteur_temoin": 1.0,
       "epaisseur": 0.35
     },
-    "note_ruine": "Le trait de 1 m sert à localiser un vestige. Hauteur résiduelle inconnue. La cote 9,92 de la page 5 est locale et son implantation reste à vérifier.",
+    "note_ruine": "Le trait de 1 m sert à localiser un vestige. Hauteur résiduelle inconnue. La base du mur coté page 5 reprend l’altitude locale lue sur l’A2.",
     "details_pignon": {
       "dalle_epaisseur": 0.12,
       "projection_sol": 0.65,

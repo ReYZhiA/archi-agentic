@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from laverie import profils_metriques
+from calage_photo10 import ajuster_photo10
 
 import cv2
 import fitz
@@ -102,6 +103,9 @@ photo_door = openings['porte'][:2]
 right=w-meas['porte_retrait_depuis_droite']
 openings['porte'][:2]=[right-meas['porte_largeur_plan'],right]
 openings['porte'][2]=0
+# Page 9 : l'allège est cotée depuis le sol indiqué plat à droite du seuil.
+allege_photo = openings['fenetre_droite'][2]
+openings['fenetre_droite'][2] = meas['allege_fenetre_droite_p9']
 solution = dict(laverie=planche,plan_x=xs.tolist(),metres_x=xm.tolist(),plan_y=ys,metres_y=ym,
     anneaux_m=[plan(r).round(5).tolist() for r in rings],baies_m=openings,
     camera=dict(f=p[6],R=rot.tolist(),t=p[3:6].tolist(),resolution=[4032,3024]),
@@ -109,14 +113,15 @@ solution = dict(laverie=planche,plan_x=xs.tolist(),metres_x=xm.tolist(),plan_y=y
     rms_initial_px=float(np.sqrt(np.mean(np.sum((projected(guess)-observed)**2,axis=1)))),
     rms_final_px=float(np.sqrt(np.mean(np.sum((projected(p)-observed)**2,axis=1)))),
     ecarts_porte_m=(np.array(photo_door)-openings['porte'][:2]).tolist(),
+    ecart_allege_fenetre_droite_m=float(allege_photo-openings['fenetre_droite'][2]),
     ecarts_travees_m=(np.interp(spans[:,1],xs,xm)-np.interp(spans[:,0],xs,xm)-spans[:,2]).tolist())
 # La superposition localise le poteau extérieur trop bas et trop à gauche.
 # Garder l'abscisse longitudinale issue du plan, estimer sa cote de sol
 # et sa position transversale en transférant la hauteur mesurée page 7.
 canopy=data['supposees']['auvent']
-relative_x=np.interp(canopy['rect'][2],xs,xm)-np.interp(est['halle'][2],xs,xm)
 post_width=canopy['poteau']
-relative_x-=post_width/2
+axe_x=np.interp(canopy['rect'][2],xs,xm)-post_width/2
+relative_x=axe_x-np.interp(est['halle'][2],xs,xm)
 original_y=np.interp(canopy['rect'][3],ys,ym)+post_width/2
 post_obs=np.array(est['poteau_p9']['pixels_largeur_1008'])
 def post_error(v):
@@ -124,14 +129,30 @@ def post_error(v):
     pts=np.array([[y,z+canopy['bas'],relative_x],[y,z,relative_x]])
     return (cv2.projectPoints(pts,p[:3],p[3:6],K(p[6]),None)[0][:,0,:]/4-post_obs).ravel()
 post_fit=least_squares(post_error,[original_y,0])
-solution['auvent_ajuste']={'y_min':post_fit.x[0]-post_width/2,'niveau_sol':post_fit.x[1],
-    'ecarts_initiaux_px_1008':np.linalg.norm(post_error([original_y,0]).reshape(2,2),axis=1).tolist(),
-    'ecarts_finaux_px_1008':np.linalg.norm(post_fit.fun.reshape(2,2),axis=1).tolist()}
+solution['auvent_ajuste']={'axe_x':axe_x,'y_min':post_fit.x[0]-post_width/2,'niveau_sol':post_fit.x[1]}
 # Sensibilité à la hauteur supposée de l'appareil, en conservant les mêmes repères.
 solution['sensibilite_camera']=[]
 for height in [1.2,2.0]:
     test=least_squares(residual_3d,p,args=(height,),bounds=bounds,x_scale='jac')
     rms=np.sqrt(np.mean(np.sum((projected(test.x)-observed)**2,axis=1)))
     solution['sensibilite_camera'].append(dict(hauteur_supposee=height,focale_px=test.x[6],rms_px=rms))
+a2 = json.loads((folder/'laverie.json').read_text())
+solution['camera_p10'], solution['controle_auvent'], solution['controle_rives_p7'] = ajuster_photo10(data, a2, solution)
+x_appui, y_appui, z_appui = solution['controle_auvent']['pied_retenu']
+solution['auvent_ajuste'].update(axe_x=x_appui, y_min=y_appui-post_width/2, niveau_sol=z_appui,
+                                hauteur=solution['controle_auvent']['hauteur_retenue'])
+reperes = a2['reperes_utilisateur']
+graphique = a2['reperes_graphiques']
+plateforme = graphique['page_10_bocard']['plateforme_a']
+u_amont, u_aval = plateforme['intervalle_u']
+u_ressauts = [u for u, _ in reperes['page_10']['ressauts_uv_ordre_amont_aval']]
+if not u_amont < u_ressauts[0] < u_ressauts[1] < u_ressauts[2] < u_aval:
+    raise ValueError('Les trois ressauts doivent suivre le bord de la plateforme dans l’ordre amont-aval.')
+mesures_ressauts = [meas['plateforme_p10'], meas['ressaut_intermediaire_plateforme_p10'],
+                   meas['ressaut_aval_plateforme_p10']]
+# Les prolongements hors des points mesurés gardent le ressaut le plus proche.
+solution['profil_ressauts_plateforme_p10'] = list(zip(
+    [u_amont, *u_ressauts, u_aval], [mesures_ressauts[0], *mesures_ressauts, mesures_ressauts[-1]]))
+
 (folder/'ajustement.json').write_text(json.dumps(solution,indent=2,ensure_ascii=False)+'\n')
 print({k:v for k,v in solution.items() if k.startswith(('rms','ecart'))}, 'focale px',p[6])

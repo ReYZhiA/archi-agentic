@@ -9,6 +9,7 @@ import cv2
 import fitz
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from mur_p5 import texture_brique, texture_moellons
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'rendus'
@@ -38,7 +39,7 @@ def board(photo, matched, oblique):
     draw.line((64, 187, 1736, 187), fill=(164, 162, 151), width=2)
     paste_model(sheet, oblique, (92, 207, 1616, 572))
     draw.text((64, 798), 'Three-quarter view', fill=ink, font=font(29, True))
-    draw.text((64, 844), 'The gable uses photo 9. Roof finishes are sampled from photos 8 and 10; their placement is approximate.', fill=ink, font=font(24))
+    draw.text((64, 844), 'Gable and masonry finishes use photos 9 and 5. Roof finishes are sampled from photos 8 and 10.', fill=ink, font=font(24))
     # Identical crops from the original and calibrated render preserve perspective and scale.
     crop = (26, 245, 804, 583)
     tile = (822, 357)
@@ -94,6 +95,12 @@ if __name__ == '__main__':
         with fitz.open(root/data['source']) as doc:
             sample_roof(doc,8,[(391,232),(702,218),(818,339),(278,343)],(1100,670),temp/'grey.jpg')
             sample_roof(doc,10,[(445,317),(581,317),(617,391),(417,388)],(760,580),temp/'rust.jpg')
+            a2 = json.loads((model/'laverie.json').read_text())
+            if 'reperes_mur_p5' in a2:
+                raw_wall = doc.extract_image(doc[4].get_images()[0][0])['image']
+                wall = np.asarray(Image.open(io.BytesIO(raw_wall)).convert('RGB'))
+                Image.fromarray(texture_brique(wall,a2)).save(temp/'brique.jpg',quality=95,subsampling=0)
+                Image.fromarray(texture_moellons(wall,a2)).save(temp/'moellons.jpg',quality=95,subsampling=0)
         measures = data['mesurees']
         rectify(photo,camera,(measures['largeur_pignon'],measures['hauteurs_p9']['milieu']),temp/'gable.jpg')
         subprocess.run(['blender','-b',str(model/'Bocard.blend'),'--python-exit-code','1',

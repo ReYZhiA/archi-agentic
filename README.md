@@ -1,5 +1,18 @@
 # archi-agentic
 
+## Reprendre le projet sur un autre PC
+
+[Télécharger la branche work en ZIP](https://github.com/ReYZhiA/archi-agentic/archive/refs/heads/work.zip), puis extraire le dossier entier. Pour conserver l’historique et récupérer les prochaines mises à jour, utiliser Git à la place du ZIP.
+
+```sh
+git clone --branch work https://github.com/ReYZhiA/archi-agentic.git
+cd archi-agentic
+```
+
+Ouvrir [Bocard.blend](modele/Bocard.blend) dans Blender (version testée 4.3.2) pour modifier la maquette. Pour consulter la géométrie actuelle, utiliser [Bocard.glb](modele/Bocard.glb). Le GLB texturé et la comparaison photo illustrent une version antérieure.
+
+Le [rapport](RAPPORT.md) détaille les dernières modifications, les incertitudes et les outils nécessaires pour régénérer les fichiers. Les trois PDF de référence sont regroupés dans [sources](sources/).
+
 ## Sources de la reconstruction 3D
 
 [Document de référence du bâtiment sur Google Drive](https://drive.google.com/file/d/1xb47hoHG-kNzWxseA854NPNzR44DSY8Q/view?usp=drivesdk)
@@ -7,6 +20,8 @@
 [Copie originale du PDF dans le dépôt](sources/Bocard.pdf) · 10 pages. La première contient le plan annoté du bâtiment 6 au 1/300. Les neuf suivantes contiennent les photographies annotées.
 
 [Planche A2 de la Laverie](<sources/A2 Laverie.pdf>) · Plan d’ensemble au 1/200, profil longitudinal et façade Est au 1/100. Les [paramètres tirés de la planche](modele/laverie.json) documentent la révision des toitures et des niveaux.
+
+[Relevé complémentaire, pages 15 à 29](sources/Bocard-pages-15-29.pdf) · Vues cotées des ateliers, de l’auvent, des escaliers et de la fosse. [Cotes transcrites](modele/releve-interieur.json) · [Outil de repérage sur le plan A2](rendus/reperage-interieurs.html) · [Les 15 pointages transmis](modele/pointages-interieurs.json)
 
 ## Aperçu du bâtiment
 
@@ -17,5 +32,9 @@ La photographie de la page 9 est rectifiée et projetée sur le pignon Est. Les 
 ## Maquette métrique
 
 [Scène Blender modifiable](modele/Bocard.blend) · [Export GLB](modele/Bocard.glb) · [Paramètres JSON](modele/releve.json)
+
+[Grand pignon](rendus/interieur-grand-pignon.png) · [Ateliers des cuves et du broyeur](rendus/interieur-ateliers-amont.png) · [Fosse et passerelle sud](rendus/interieur-fosse.png) · [Détails métriques des escaliers](modele/Bocard-escaliers.glb)
+
+[Vues de l’auvent, côté sud](rendus/auvent-cote-sud.png) · [Auvent, face Est](rendus/auvent-face-est.png) · [Corps haut, façade nord](rendus/corps-haut-nord.png) · [Corps haut, façade sud](rendus/corps-haut-sud.png) · [Plateforme et escalier sud](rendus/acces-sud.png) · [Coupe de l’entrée basse](rendus/seuil-sud.png) · [Comparaison avec la photo 26](output/pdf/Bocard-facade-sud.pdf)
 
 Le [rapport de reconstruction](RAPPORT.md) contient les contrôles sur images, les incertitudes de chaque volume et les commandes de reproduction.

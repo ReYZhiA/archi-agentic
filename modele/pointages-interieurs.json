@@ -1,0 +1,22 @@
+{
+  "format": "bocard-pointage-interieurs-v1",
+  "photos": "sources/Bocard-pages-15-29.pdf",
+  "plan": {"source": "sources/A2 Laverie.pdf", "page": 1, "largeur_px": 1300, "origine": "haut gauche", "axes": ["droite", "bas"]},
+  "reperes": [
+    {"page":15,"page_du_pdf":1,"approximatif":false,"note":"","niveau":"","appareil":[1078.1,528.8],"visee":[1078.9,490.6]},
+    {"page":16,"page_du_pdf":2,"approximatif":false,"note":"","niveau":"","appareil":[1131,551.6],"visee":[1044.8,505.2],"repere":[1127.7,493.8],"repere2":[1031.8,493]},
+    {"page":17,"page_du_pdf":3,"approximatif":false,"note":"","niveau":"","appareil":[1152.9,474.3],"visee":[1044.8,443.4]},
+    {"page":18,"page_du_pdf":4,"approximatif":false,"note":"le mur du fond est repere A, le pilier est repere B","niveau":"","appareil":[869.2,471.9],"visee":[730,461.5],"repere":[687.1,449.8],"repere2":[727.4,382.1]},
+    {"page":19,"page_du_pdf":5,"approximatif":false,"note":"","niveau":"","appareil":[743,458.9],"visee":[702.7,482.4],"repere":[701.4,494.1],"repere2":[689.7,488.9]},
+    {"page":20,"page_du_pdf":6,"approximatif":false,"note":"","niveau":"","appareil":[649.3,343.1],"visee":[659.7,531.8],"repere":[670.1,335.3],"repere2":[671.4,542.2]},
+    {"page":21,"page_du_pdf":7,"approximatif":false,"note":"","niveau":"","appareil":[624.6,358.7],"visee":[563.4,358.7]},
+    {"page":22,"page_du_pdf":8,"approximatif":false,"note":"","niveau":"","appareil":[560.8,361.3],"visee":[556.9,477.1],"repere":[549.1,352.2],"repere2":[553,543.5]},
+    {"page":23,"page_du_pdf":9,"approximatif":false,"note":"photo prise d'en haut sur la passerelle menant au prochain escalier","niveau":"","appareil":[517.9,416],"visee":[554.3,518.8]},
+    {"page":24,"page_du_pdf":10,"approximatif":false,"note":"","niveau":"","appareil":[517.9,423.8],"visee":[446.3,429],"repere":[468.4,429]},
+    {"page":25,"page_du_pdf":11,"approximatif":false,"note":"","niveau":"","appareil":[722.2,425.1],"visee":[892.7,426.4]},
+    {"page":26,"page_du_pdf":12,"approximatif":false,"note":"la passerelle couvre un escalier, ce dernier permet de rentrer dans le batiment au point B","niveau":"","appareil":[284.9,495.4],"visee":[350,413.4],"repere":[324,417.3],"repere2":[335.7,374.3]},
+    {"page":27,"page_du_pdf":13,"approximatif":false,"note":"epaisseur du mur droit de la photo de 0.7m ","niveau":"","appareil":[350,383.4],"visee":[183.4,386]},
+    {"page":28,"page_du_pdf":14,"approximatif":false,"note":"","niveau":"","appareil":[353.9,379.5],"visee":[499.7,376.9],"repere":[371.6,400.1],"repere2":[503.4,399.3]},
+    {"page":29,"page_du_pdf":15,"approximatif":false,"note":"correspond a la pente dans la meme piece que p28","niveau":"","appareil":[370.8,383.9],"visee":[501,400.1],"repere":[378.1,400.9],"repere2":[487.1,400.1]}
+  ]
+}

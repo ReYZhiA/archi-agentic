@@ -6,6 +6,45 @@
     "plan": 200,
     "facade_est": 100
   },
+  "reperes_utilisateur": {
+    "page_1": {
+      "jonction_toitures_uv": [469, 348]
+    },
+    "page_2": {
+      "porte_uv": [343, 270],
+      "extremites_mur_ordre_photo_uv": [[411, 337], [299, 338]],
+      "correspondance": "L’utilisateur reconnaît probablement l’ouverture dans l’alignement du point de porte."
+    },
+    "pages_3_4": {
+      "jonction_uv": [595, 551],
+      "facade_fenetres_uv": [562, 546],
+      "approximatif": true
+    },
+    "page_5": {
+      "pied_cote_6_m": "sol_nu",
+      "mur_photographie": "aval",
+      "mur_amont_similaire": true
+    },
+    "page_6": {
+      "ressaut_uv": [1034, 557]
+    },
+    "page_7": {
+      "mesure_entre_rives_uv": [1032, 491],
+      "note": "La plus petite des deux couvertures est à droite sur le plan A2."
+    },
+    "page_8": {
+      "petite_fenetre_uv": [1158, 149],
+      "extremites_portion_visible_ordre_photo_uv": [[1189, 149], [1022, 149]]
+    },
+    "page_9": {
+      "cote_0_09_m": "Épaisseur du cadre de la fenêtre droite.",
+      "meme_poteau_auvent_pages_9_10": true
+    },
+    "page_10": {
+      "ressauts_uv_ordre_amont_aval": [[809, 568], [894, 567], [1015, 570]],
+      "niveau_au_droit_de_B": "approximativement égal au pied de la cote de 4,04 m, légère baisse vers la droite possible et non mesurée"
+    }
+  },
   "reperes_graphiques": {
     "plan_halle": [
       890,
@@ -13,6 +52,17 @@
       1190,
       341
     ],
+    "baies_long_pan_p8_ordre_photo_u": [
+      [1142.96, 1173.75],
+      [1050.10, 1091.89],
+      [1019.15, 1045.46]
+    ],
+    "porte_p2": {
+      "volume": "Corps haut amont",
+      "jambages_u": [330.306, 351.973],
+      "jambages_v": [348.887, 360.494],
+      "long_pan_u": [217.072, 384.101]
+    },
     "facade_halle": {
       "pieds_murs_u": [
         720,
@@ -33,6 +83,28 @@
           1551
         ]
       ]
+    },
+    "page_10_bocard": {
+      "mur_cote_plateforme_v": [545.098, 555.157],
+      "plateforme_a": {
+        "intervalle_u": [728.5, 1018.4],
+        "bord_exterieur_v": 568.2,
+        "note": "Étendue longitudinale confirmée par l’utilisateur. Bord extérieur associé au trait fin de l’A2, bord intérieur au nu de l’ouverture B. Sur la photo, la plateforme se prolonge à gauche derrière les buissons."
+      },
+      "petit_pignon_b": {
+        "ouverture_uv": [[999.7, 555.3], [1014.7, 555.3]],
+        "note": "Ouverture dans le mur entre le deuxième et le troisième carrés en partant de la gauche. Correspondance photo-plan confirmée par l’utilisateur. Jambages pointés graphiquement. Profondeur jusqu’au raccord estimée dans releve.json."
+      }
+    },
+    "auvent": {
+      "profil_raccord_u": 1030.791,
+      "profil_egout_u": 1097.537,
+      "profil_v": [992.379, 1011.752],
+      "egout_est": [419.523, 698.643, 1623.156],
+      "raccord_est": [498.762, 618.303, 1585.512],
+      "poteaux_est": [[421.588, 435.297], [681.768, 695.477]],
+      "hauteur_poutre_v": [1628.452, 1634.643],
+      "muret_est_v": [1666.041, 1727.946]
     },
     "ouvertures_atelier": [
       [
@@ -63,25 +135,24 @@
     "mur_belvedere": {
       "x_plan": 725,
       "facade_u": [
-        75,
-        302
+        75.503,
+        301.999
       ],
-      "pied_v": 1695,
+      "pied_v": 1695.817,
       "mur_v": 1491,
-      "piliers_v": 1447,
+      "piliers_v": 1447.538,
+      "bandeau_v": [1541.055, 1547.245],
       "piliers_u": [
-        [
-          75,
-          94
-        ],
-        [
-          180,
-          198
-        ],
-        [
-          285,
-          302
-        ]
+        [75.503, 92.527],
+        [179.968, 196.991],
+        [284.975, 301.999]
+      ],
+      "piliers_bas_u": [
+        [75.503, 95.622],
+        [126.188, 146.307],
+        [178.691, 198.81],
+        [230.652, 250.771],
+        [281.88, 301.999]
       ]
     },
     "vestiges_plan": [
@@ -168,6 +239,7 @@
           720
         ],
         "toit": "appentis",
+        "nu_nord_plan_v": 325.289,
         "largeur_est_u": [
           302,
           801
@@ -184,6 +256,8 @@
           904
         ],
         "toit": "pignon",
+        "rive_sur_mur_plateforme": true,
+        "conserver_niveau_rive_est": true,
         "rives_est": [
           302,
           1553,
@@ -202,6 +276,7 @@
           1030
         ],
         "toit": "pignon",
+        "rive_sur_mur_plateforme": true,
         "rives_est": [
           302,
           1654,
@@ -313,7 +388,7 @@
     "epaisseur_mur_belvedere_m": 0.35,
     "saillie_piliers_m": 0.12,
     "profondeur_baies_atelier_m": 0.2,
-    "auvent": "Arbitrage en faveur de la silhouette ouverte des photos 7 et 9. Le petit pignon dessiné devant les ateliers reste à localiser en profondeur.",
+    "auvent": "Trois pans rapportés au nu du pignon bas. Les largeurs et la flèche sont lues en élévation. Les ordonnées Est sont translatées pour retrouver l’axe du poteau extérieur confirmé commun aux photos 9 et 10. Le plan du muret frontal est interprété sur la ligne des deux poteaux de la page 1.",
     "pignon_pose_p9": "Le sommet haut de l'atelier est associé au second sommet visible derrière l'auvent. Le sommet du pignon bas sert de contrôle indépendant."
   },
   "reperes_photo9_largeur1008": {
@@ -325,5 +400,54 @@
       277,
       349
     ]
+  },
+  "reperes_photo10": {
+    "largeur_reference_px": 1138,
+    "points": {
+      "rive_grande": [520, 360],
+      "faitage_grand": [557, 300],
+      "faitage_bas_amont": [553, 394],
+      "faitage_bas_aval": [786, 396],
+      "plateforme_aval": [944, 559],
+      "pignon_B_sommet": [863, 423],
+      "pignon_B_pied": [866, 552],
+      "rive_basse_amont": [517, 530],
+      "rive_basse_aval": [956, 538],
+      "pignon_B_raccord": [796, 445],
+      "auvent_poteau_tete": [1024, 497],
+      "auvent_poteau_pied": [1035, 605]
+    },
+    "dessus_ressauts": {
+      "amont_visible": [244.7, 540.6],
+      "intermediaire": [504.5, 551.0],
+      "aval": [941.7, 563.3]
+    },
+    "lignes": {
+      "X": [
+        [[314, 304], [556, 300]],
+        [[94, 361], [515, 361]],
+        [[554, 395], [778, 395]]
+      ],
+      "Z": [
+        [[1024, 502], [1036, 602]],
+        [[528, 399], [526, 491]],
+        [[828, 466], [834, 541]]
+      ]
+    }
+  },
+  "zones_mur_p5": {
+    "note": "Fenêtres de recherche autour du même mur. Chaque rectangle est exprimé en fractions de la largeur et de la hauteur de l’image, du coin haut gauche au coin bas droit.",
+    "5": [0.22, 0.15, 0.83, 0.44],
+    "6": [0.28, 0.25, 0.42, 0.46],
+    "10": [0.0, 0.135, 0.13, 0.43]
+  },
+  "reperes_mur_p5": {
+    "note": "Limites des deux panneaux de brique du mur aval, de gauche à droite, sur les deux rangées. Un mur similaire a été confirmé sur le bord amont de la saillie.",
+    "largeur_photo_px": 1350,
+    "haut": [[353,305], [693,304], [743,304], [1080,304]],
+    "bandeau": [[349,536], [690,535], [742,535], [1085,535]],
+    "echantillon_moellons": [[570,574], [686,574], [684,850], [572,847]],
+    "dimensions_echantillon_m": [0.9, 2.2],
+    "bord_amont_plan_u": 650
   }
 }
