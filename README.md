@@ -1,5 +1,19 @@
 # archi-agentic
 
+## Élévations nord et sud
+
+[Planche épurée A3 au 1/200](output/pdf/Bocard-elevations-epurees.pdf) · [Belvédère vu du bas](rendus/belvedere-aval.png) · [Maquette Blender](modele/Bocard-elevations.blend)
+
+Le sol du belvédère atteint **+8,14 m** au départ des briques. La ligne pointillée de l’élévation sud indique le plateau derrière le talus. Le terrain devant le mur aval reste à +2,14 m. La pente à gauche sur la photo est estimée.
+
+## Façade nord du Bocard
+
+[Scène Blender avec soutènement](modele/Bocard-elevations.blend) · [Comparaison du pied du mur et coupes](rendus/controle-mur-nord.png) · [Planches A3 au 1/200](output/pdf/Bocard-elevations.pdf)
+
+[Murette depuis le haut](rendus/mur-nord-haut.png) · [Contre-plongée](rendus/mur-nord-photo.png) · [Depuis le broyeur](rendus/mur-nord-bas.png) · [Vue oblique](rendus/mur-nord-oblique.png) · [Nord](rendus/nord.png) · [Sud](rendus/sud.png) · [Méthode et contrôles](FACADE-NORD.md)
+
+La scène issue de `work` au commit `308f173` conserve les deux paliers. Le dessus de la murette suit le sol haut à 50 cm au-dessus de celui-ci. La pente du terrain a été adoucie d’après la photographie prise du bas. La collection 05 permet de masquer les herbes, les mousses et les plantes des joints. Le profil en page 1 suit le sol nu. La page 3 compare la restitution aux deux photographies. Cette étude du soutènement reste indépendante de la maquette des quatre façades ci-dessous.
+
 ## Relief extérieur et vues des quatre côtés
 
 [Maquette Blender](modele/Bocard-quatre-facades.blend) · [Carnet A3](output/pdf/Bocard-topographie.pdf) · [Vues PNG](output/Bocard-vues.zip)
